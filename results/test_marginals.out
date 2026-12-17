@@ -1,0 +1,4 @@
+tested vectors 2800
+weights (3, 7, 11, 2, 1, 9) order, events and cutoff counts (62, 32, [462, 1078, 1694, 308, 154, 1386])
+weights (11, 39, 7) order, events and cutoff counts (57, 29, [429, 1521, 273])
+weights (101, 1, 113, 3) order, events and cutoff counts (88, 44, [11413, 113, 12769, 339])

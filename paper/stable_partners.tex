@@ -1,0 +1,1549 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Stable Partners and the Growth of Stable Matching Counts},pdfauthor={Tohid Atashbar}]{hyperref}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=3pt,itemsep=2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{headline}{Theorem}
+\renewcommand{\theheadline}{\Alph{headline}}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{122F46}
+\definecolor{teal}{HTML}{006A63}
+\definecolor{muted}{HTML}{446276}
+\hyphenation{Manu-script arXiv}
+
+\title{Stable Partners and the Growth of Stable Matching Counts}
+
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 17 December 2026\\[4pt] \small This is work in progress; the latest version is kept at \url{https://github.com/tatashbar/stable-partners-growth-stable-matching-counts} and on Zenodo.}
+\begin{document}
+\maketitle
+\begin{abstract}
+A stable pair is a man and a woman who are partners in at least one stable matching. The largest number of stable matchings in a market with $n$ men and $n$ women grows like $\gamma^n$ for a constant $\gamma$, its exponential growth rate. How many stable pairs are needed to keep this rate? We prove that a budget of $B_n$ stable pairs suffices exactly when $B_n/n\to\infty$. We prove a stronger result at fixed preferences. The stable matchings of a market are ordered, and an interval is the set of all stable matchings between two comparable ones. We partition the stable matchings into intervals within which every person has at most $D$ partners. For $1\le D\le n/2$ the logarithm of the number of intervals needed in the worst case has order $n\log(D+1)/D$. A fixed cap on the number of stable partners, even on one side only, strictly lowers the growth rate, and relaxing the cap by one strictly increases it. We prove these statements by splitting partner histories at weighted medians and inserting exchanges into two copies of a history. For a cap of four on one side, a computer-assisted finite calculation gives the sharp bound $2^{n_2/2}7^{n_3/4}10^{n_4/4}$, where $n_j$ is the number of people on that side with $j$ stable partners.
+\end{abstract}
+
+\noindent\textbf{Keywords:} stable marriage; stable pairs; stable partners; number of stable matchings; lattice intervals; entropy; extremal combinatorics; computer-assisted proof.
+
+\noindent\textbf{JEL codes:} C78, D47.\qquad\textbf{MSC 2020:} 05A16, 05A15, 06A07, 91B68.
+
+\section{How many pairs are necessary?}\label{sec:intro}
+In the marriage model of Gale and Shapley (1962), $n$ men and $n$ women each rank all members of the other side in a strict order. A matching is stable if no man and woman both prefer each other to their partners. A \emph{stable pair} is a man and a woman who are partners in at least one stable matching. A person's \emph{stable degree} counts the partners he or she has across all stable matchings. These degrees can vary even though every preference list has length $n$.
+
+Let $M_n$ be the maximum number of stable matchings. This number grows exponentially in $n$, and its exponential growth rate is $\gamma=\lim_n M_n^{1/n}$: roughly, $M_n$ behaves like $\gamma^n$. Requiring at least one of the $n^2$ pairs to be absent leaves $\gamma$ unchanged (Atashbar, 2026, Proposition~55). How far can the number of available pairs fall before the exponential rate changes? Write $S_n(B)$ for the maximum under a budget of at most $B$ stable pairs. We also ask what can be retained in a given market, with every preference list fixed.
+
+\textbf{Relation to a companion paper:} This paper belongs together with \emph{The Cost of a Missing Stable Pair} (Atashbar, 2026). That paper bounds the number of stable matchings in general, by $2.586559^n$, and when at least one pair is not stable. This paper asks what a limit on the number of stable pairs, or of stable partners per person, costs.
+
+Order stable matchings by the men's partner ranks, with smaller rank numbers first. An \emph{interval} consists of all stable matchings between two comparable endpoints, inclusive. Let $\Pi_n(D)$ be the maximum, over profiles, of the fewest intervals partitioning the stable matchings so that every person has at most $D$ partners within each interval. Partners may differ between intervals.
+
+\begin{headline}[the pair threshold; proved by hand]\label{thm:threshold}
+For any integers $n\le B_n\le n^2$, put $h_n=\lfloor B_n/n\rfloor$.
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $B_n/n\longrightarrow\infty$.
+\item $S_n(B_n)^{1/n}\longrightarrow\gamma$.
+\item $\log\Pi_n(h_n)=o(n)$.
+\end{enumerate}
+Moreover, uniformly for $1\le D\le n/2$,
+\[
+                 \log\Pi_n(D)=\Theta\!\left(\frac{n\log(D+1)}D\right).
+\]
+\end{headline}
+
+In words: the growth rate is kept exactly when the number of stable pairs per person tends to infinity. For example, $n\lfloor\log\log n\rfloor$ pairs suffice for all large $n$, while $Cn$ pairs for any fixed $C\ge1$ force a strict loss in the rate. For an arbitrary nonempty family of stable matchings of one profile, some interval of an optimal partition of that profile contains at least a $1/\Pi_n(h_n)$ fraction of the family, and the matchings of the family in this interval together use at most $nh_n\le B_n$ pairs.
+
+\subsection{Stable degrees and growth rates}
+Let $D_n(D)$ be the maximum number of stable matchings if every person has stable degree at most $D$. Let $E_n(D)$ be the maximum if only men face this restriction. Set
+\[
+ \eta_D=\lim_n D_n(D)^{1/n},\qquad
+ \theta_D=\lim_n E_n(D)^{1/n}.
+\]
+Disjoint unions and the bound of Karlin, Oveis Gharan and Weber (2018) give the limits. Logarithms are natural.
+
+\begin{headline}[the degree hierarchy; proved by hand, the values for $D=3,4$ computer-assisted]\label{thm:hierarchy}
+For every integer $D\ge1$,
+\[
+ \eta_D<\eta_{D+1}<\gamma,\qquad
+ \theta_D<\theta_{D+1}<\gamma.
+\]
+As $D\to\infty$,
+\[
+ 0<\log(\gamma/\theta_D)\le\log(\gamma/\eta_D)=O((\log D)/D).
+\]
+For $D=1,2,3,4$ the two rates agree, with respective values
+$1$, $2^{1/2}$, $7^{1/4}$ and $10^{1/4}$.
+\end{headline}
+
+For $\eta_D$ the values at $D=2,3,4$ follow from Abdul-Hadi (2026c, Theorem~1.1); the one-sided values $\theta_D$ are not covered there.
+
+Repeating a fixed large market already shows convergence as $D\to\infty$. Strictness at every step requires a way to gain matchings while giving each participant at most one additional partner. The gain also constrains the structure of large families. If a family has size $\gamma^n e^{-o(n)}$, the proportion of people with at most $D$ partners \emph{in that family} tends to zero for every fixed $D$.
+
+\subsection{Proof strategy}
+We encode stable matchings as ideals of partner histories (Section~\ref{sec:history}). Inserting swaps into two copies of a history gives an entropy inequality (Theorem~\ref{thm:strictdegree}). Proposition~\ref{prop:scalar} optimizes the one-person bound. Theorem~\ref{thm:marginal} realizes any positive rational partner distribution for one man while all others have at most three stable partners.
+
+In Section~\ref{sec:median} a weighted median selects an event whose inclusion and exclusion both remove many partner changes. Sections~\ref{sec:threshold} and~\ref{sec:rounds} prove Theorem~\ref{thm:threshold} by combining this partition with a construction using successive swaps. Theorem~\ref{thm:active} and Corollary~\ref{cor:steps} give the asymptotic and strict inequalities in Theorem~\ref{thm:hierarchy}. The exact small-cap values follow from Theorem~\ref{thm:star}. Only the sharp four-partner bound and its stability refinement use a finite enumeration (computer-assisted).
+
+\subsection{Relation to previous work}
+Gale and Shapley (1962) proved existence. Knuth (1976) posed the extremal question. For classical constructions see Irving and Leather (1986) and Thurber (2002), and for the lattice and rotation poset see Gusfield and Irving (1989), Irving and Leather (1986) and Cai and Thomas (2019). Cheng and Rosenbaum (2021) study preference restrictions. We retain complete lists and count the partners that occur. Eppstein (2021) studies the graph of stable pairs.
+
+Karlin, Oveis Gharan and Weber (2018) established a simply exponential bound. Subsequent estimates include Palmer and P\'alv\"olgyi (2021), Kawarabayashi, Wada and Yoneda (2026), Ghorbani and Mnich (2026) and Abdul-Hadi (2026b). Atashbar (2026, Theorem~2) bounds $M_n$ by $2.586559^n$. Abdul-Hadi (2026d) has since given $2.575^n$ by branching on initial swaps. Our arguments use only the finiteness of $\gamma$ from this line of work. They compare the growth rates under different restrictions on the pairs that support the matchings. The accompanying technical supplement, \emph{Supplement to Stable Partners and the Growth of Stable Matching Counts: A Branching Bound and Its Limits}, studies one branching method for unrestricted bounds and its limits; its bound $2.695665^n$ is weaker than the bounds above and is kept only as an illustration of the method.
+
+Abdul-Hadi (2026a) studies doubling with exchanges at every partnership. Here we select visits using partner probabilities. Under a cap of four on both sides, Abdul-Hadi (2026c) bounds the count by the geometric mean of the two side-specific products in Theorem~\ref{thm:star}. We may take their minimum in this case. The one-sided bound also applies when the other side has unbounded degrees. For instance, the successive swaps $(1,2),(2,3),\ldots,(n-1,n)$ from the identity give each man at most three partners and woman~1 all $n$, by Proposition~\ref{prop:real}.
+
+\section{Partner histories and their ideals}\label{sec:history}
+Let $X$ and $Y$ be the men and women. Each person strictly orders all $n$ potential partners. A matching is a bijection $p:X\to Y$. A pair $(i,j)$ blocks $p$ if $i$ prefers $j$ to $p(i)$ and $j$ prefers $i$ to $p^{-1}(j)$. Stability is the absence of a blocking pair. Write $s(I)$ for the number of stable bijections in a profile $I$, and $b(I)$ for the number of distinct pairs they use. Let $D_v$ count the stable partners of $v$ and put $d_v=D_v-1$.
+
+An \emph{event} exchanges the current partners of a set $B\subseteq X$ by one cyclic permutation, with $|B|\ge2$. Its set of participating men is $B$ and its \emph{cost} is $|B|$. A \emph{history} starts with a matching and executes a finite list of events. Call it \emph{genuine} if no man returns to a partner after leaving her. This property also prevents a woman from returning to an earlier partner. The cost $t$ counts individual changes on the men's side. A genuine history has $t\le n(n-1)$ and at most $n(n-1)/2$ events.
+
+Forget the cycle directions and keep the ordered list of these sets, called the \emph{word}. Even an arbitrary list of subsets of size at least two defines a poset. Order the events of each man chronologically and take the transitive closure. Distinct occurrences of the same set remain distinct events. A downward closed set, or \emph{ideal}, takes an initial segment on each man's chain. A \emph{filter} is its upward closed complement. Write $J(W)$ for the number of ideals of a word $W$.
+
+The next reduction is also Proposition~5 of Atashbar (2026).
+It suffices for upper bounds, since the history need only
+encode the actual stable matchings injectively.
+\begin{proposition}[Reduction with exact cost]\label{prop:cost}
+Every profile $I$ admits a genuine history with word $W$ satisfying
+\[
+                    t(W)=b(I)-n,\qquad s(I)\le J(W).
+\]
+\end{proposition}
+\begin{proof}
+Order stable matchings by coordinatewise order on men's rank numbers, with smaller numbers preferred. This set is nonempty by Gale and Shapley (1962). For two stable matchings, let each man select his better partner. A woman selected by a man must weakly prefer her other assigned partner to him, or they would block the other matching. Each woman can therefore be selected at most once. The choices give a bijection in which women receive the worse of their two partners. The remaining choices give another bijection with the reversed comparison, counting a common edge in both.
+
+A block of the men-better bijection would block the original matching giving the woman her worse partner. The other case follows with sides exchanged. Thus coordinatewise minimum and maximum on men's rank vectors are meet and join, denoted $\wedge$ and $\vee$.
+
+Fix a maximal chain $P_0<\cdots<P_h$ in this finite lattice. It includes the least and greatest elements. For a step $A<B$, decompose the change of partners into disjoint nontrivial permutation cycles on men. Record each cycle as an event, in any order within the step. Every changing man strictly worsens, so the history is genuine. Intermediate matchings inside a step need not be stable.
+
+For any stable matching $Z$, the projection $A\vee(B\wedge Z)$ lies between the two endpoints of the step. Since the chain is maximal, the projection equals $A$ or $B$. If it equals $B$, every changing man ranks his partner in $Z$ weakly worse than his partner in $B$. Select all events of the step. If it equals $A$, every changing man ranks his partner in $Z$ weakly better than his partner in $A$. Select none. These alternatives follow by restricting each rank coordinate to the interval between its endpoints.
+
+For each man the selection is an initial segment. His partner in $Z$ cannot have a rank strictly between successive distinct partners on the chain. The chain endpoints also bound his rank. Hence the selected ideal determines $Z$, including constant coordinates. All stable partners occur on the chain, and all partners encountered are stable partners. Thus each person $v$ of either sex makes $d_v$ changes. Summing gives $t=b(I)-n$.
+\end{proof}
+
+
+\subsection{Recovering preferences from a history}\label{sec:realize}
+The converse construction is useful for checking sharpness. We include the argument to make explicit why no extra stable matchings arise in the constructions. This is the normalization of Ghorbani and Mnich (2026, Lemmas 2.4 and 3.2, Proposition 3.5) in chronological form; it is also Proposition~6 of Atashbar (2026).
+
+\begin{proposition}[Realization]\label{prop:real}
+Given a genuine history, let each man list his encountered partners in chronological order and each woman list hers in reverse chronological order. Append all unencountered partners in arbitrary strict order. Then the stable pairs are exactly the encountered pairs and the stable matchings correspond bijectively to the ideals of the word.
+\end{proposition}
+\begin{proof}
+Two incomparable events have disjoint sets of participating men. Swapping adjacent incomparable events preserves all personal histories, since the events also use disjoint sets of current partners. Any linear extension can be reached by such swaps, by moving its first event to the front and repeating. In particular every ideal can be made a prefix.
+
+At the cut after this prefix, an unencountered pair cannot block. For an encountered pair no longer together, either the meeting is past for both, so the woman prefers her present partner, or it is future for both, so the man prefers his. The cut matching is stable. Distinct ideals differ on some man's initial segment, giving distinct partners by the no-return property. Every encountered edge occurs at a cut of the original order.
+
+Conversely write $p_r$ for the matching after event $r$, starting at $p_0$. Each woman ranks her terminal partner first. A man matched to an unencountered woman would block with his terminal partner. Thus in any stable matching $Z$ each chosen edge has a unique first appearance time, with time zero for initial edges.
+
+Let $F_r$ and $G_r$ be the men and women whose edges in $Z$ first appear after time $r$. If $i\in F_r$, he prefers $p_r(i)$ to $Z(i)$. Stability requires $p_r(i)$ to prefer her chosen partner to $i$, so she too chooses a future edge. Equal cardinalities give $p_r(F_r)=G_r$. Adding back the edges first appearing at time $r$, which are in $p_r$, gives
+\[
+               p_r(F_{r-1})=G_{r-1}=p_{r-1}(F_{r-1}).
+\]
+The permutation $p_{r-1}^{-1}p_r$ has a single nontrivial cycle and preserves $F_{r-1}$. Hence either all or none of the changing men belong to $F_{r-1}$. Select the event in the former case. For each man this selects exactly the changes through the arrival of his chosen partner. These choices form an ideal giving $Z$.
+\end{proof}
+
+In particular, maximization can be carried out at a fixed number of stable pairs by maximizing $J(W)$ over genuine histories of cost $b-n$, whenever this class is nonempty. This equality allows both upper bounds and constructions to be studied directly through histories.
+
+
+\subsection{Intervals and disjoint unions}
+Consecutive events involving a particular woman share the man
+who holds her between them. By symmetry the order generated by
+the women's chains is the same as the one generated by the men's.
+In particular reversing time and inverting the cycles reverses
+the partial order.
+
+\begin{lemma}\label{lem:residual}
+If $A$ is an ideal and $B$ a disjoint filter, imposing all events
+of $A$ and excluding all events of $B$ leaves exactly the ideal
+problem on the induced order outside $A\cup B$. This order is the
+word of a genuine history on the original people.
+\end{lemma}
+\begin{proof}
+Take a linear extension with $A$ first and $B$ last. The middle
+interval retains its original participants and their personal
+orders by commutation. Any path of dependencies between events
+in the interval lies entirely inside it, because the interval is
+order-convex. Removing $A$ from a feasible ideal and adding $A$
+back are inverse maps.
+\end{proof}
+
+Placing two histories on disjoint sets multiplies their numbers
+of ideals without increasing the maximum degree. Equivalently,
+one can join markets by ranking all local partners first.
+An outside match would force an opposite outside match, whose two
+local endpoints would block. Thus the unrestricted maxima and
+each sequence of capped maxima are supermultiplicative. Their
+logarithms divided by $n$ converge to their suprema by Fekete's
+lemma, and are bounded above by the exponential estimate of
+Karlin, Oveis Gharan and Weber (2018). In particular $M_n\le\gamma^n$.
+
+\section{A strict gap at every bounded degree}
+\label{sec:strictdegree}
+
+We first show that a stable matching carries information about how to enlarge the market.
+The proof inserts swaps into two copies of a history.
+The two copies may be linked at a different time for each person.
+
+For a probability vector $p=(p_1,\dots,p_d)$ on an ordered
+list define
+\[
+ \phi(p)=\sup_{1\le j\le d,\ t>0}
+  \left\{p_{<j}\log t+p_j\log(1+t)-\tfrac12\log(1+t^2)\right\},
+ \qquad p_{<j}=\sum_{i<j}p_i .
+\]
+Reversing the list leaves $\phi$ unchanged, by replacing $t$
+with $1/t$. For a positive integer $D$, put
+\[
+ c_D=\inf\{\phi(p):p\text{ is a probability vector of length at most }D\}.
+\]
+For a distribution $\mu$ on the stable matchings, write
+$H(\mu)=-\sum_{\mu(Z)>0}\mu(Z)\log\mu(Z)$ for its entropy.
+
+\begin{theorem}[two copies; proved by hand]\label{thm:strictdegree}
+Let $p_i$ be the distribution of man $i$'s partner under $\mu$,
+in preference order among his stable partners. Then
+\[
+  H(\mu)+\sum_{i\in X}\phi(p_i)\ \le\ \tfrac12\log M_{2n}
+                                   \ \le\ n\log\gamma .
+\]
+The same bound holds with women in place of men.
+\end{theorem}
+\begin{proof}
+
+Take the genuine history of Proposition~\ref{prop:cost}, and
+retain the $J=s(I)$ ideals supplied by its injection. Each man's
+cutoff in these ideals is his partner position on the list in
+the theorem. Make two parallel copies of the history. This is the doubling of Abdul-Hadi (2026a), except that an exchange is inserted at one chosen visit per man instead of at every partnership. For each
+man choose a position $j$ on his list. At this visit insert one
+swap between the two copies of this man. Perform nominations of
+the starting visit before any original event. Run each original
+event in both copies and then insert the nominated swaps at
+visits that have just begun, before proceeding to the next event.
+
+Project the women to their original labels by forgetting the
+copy index. Immediately before the added swap the two versions
+of the man have the same projected partner, and their actual
+partners are the two distinct copies of that woman. After the
+swap the projected assignment remains unchanged. Thus at every synchronized cut the projected assignment agrees with the original one. During the two copies of an event, each man changes according to his own copy of the original cycle. Each man sees each projected label in at most one
+visit and encounters both copies of a label only at his chosen
+visit. This proves genuineness. Each physical copy of a woman moves once in each synchronized
+pair of original events involving her label, even if an inserted
+swap has changed which copy of the men's market she is in.
+Each nominated visit involving her label gives her one extra
+change.
+
+For an original ideal $A$, classify its cutoff at man $i$
+as before, at or after his chosen position. Write
+$v_i(A)$ for the corresponding vector among
+\[
+                 (1,0),\qquad (1,1),\qquad (0,1).
+\]
+The two coordinates indicate whether omitting or including
+the inserted swap is consistent with this wire. Given original
+ideals $A,A'$ on the two copies, the number of ways to assign
+the added swaps is exactly
+$\prod_i\langle v_i(A),v_i(A')\rangle$.
+Indeed the initial-segment conditions on the wires are sufficient
+and each wire has just one new event.
+
+Sum over the $J$ retained ideals and put $v(A)=\bigotimes_i v_i(A)$.
+The resulting sum is $\|\sum_A v(A)\|_2^2$. It is at most the number of ideals of the new word, since all omitted terms are nonnegative, hence at most $M_{2n}$
+by Proposition~\ref{prop:real}. For $t_i>0$ let
+$u=\bigotimes_i\big((t_i,1)/\sqrt{1+t_i^2}\big)$, with each factor normalized
+separately. By Cauchy--Schwarz and the concavity of the logarithm,
+\[
+ \tfrac12\log M_{2n}\ \ge\ \log\sum_A\langle u,v(A)\rangle
+ \ \ge\ H(\mu)+\sum_{A:\mu(A)>0}\mu(A)\log\langle u,v(A)\rangle .
+\]
+Indeed apply Jensen's inequality to
+$\langle u,v(A)\rangle/\mu(A)$ on the positive mass ideals.
+The logarithm separates into a sum over men. Taking a supremum over
+each insertion position and $t_i$ proves the claim. The same
+argument works for women by interchanging the sides.
+\end{proof}
+
+The proof permits insertions for any subset of men. For the others
+omit the corresponding tensor factor. For fixed positions and parameters, the
+argument bounds $H(\mu)$ plus the sum of the corresponding scores
+by half the logarithm of the count in the constructed market. The
+positions may be optimized whenever an upper bound on that count
+holds uniformly over those choices.
+
+\subsection{The sharp gain from a single ordered distribution}
+\label{sec:scalar}
+For a probability vector $p$ write $P_j=\sum_{i\le j}p_i$, with
+$P_0=0$. Recall the function
+\[
+ \phi(p)=\sup_{j,\ t>0}
+ \left(P_{j-1}\log t+p_j\log(1+t)-\tfrac12\log(1+t^2)\right).
+\]
+The minimum below ranges over arbitrary probability vectors.
+Partner distributions in stable matching markets may obey additional
+constraints.
+
+\begin{proposition}\label{prop:scalar}
+For $\xi,x\ge0$ define
+\[
+ F_{\xi}(x)=\inf_{0<t\le1}
+ \frac{\xi+\tfrac12\log(1+t^2)+x\log((1+t)/t)}{\log(1+t)},
+ \qquad x_0(\xi)=0,\qquad x_{j+1}(\xi)=F_{\xi}(x_j(\xi)).
+\]
+Let $m=\lfloor D/2\rfloor$ and $L=\lceil D/2\rceil$ for $D\ge1$.
+The minimum $c_D$ of $\phi(p)$ over lists of length at most $D$
+is the unique positive solution $\xi$ of
+\[
+                         x_m(\xi)+x_L(\xi)=1.
+\]
+In particular
+\[
+ 2^{2L+3-6\cdot2^L}<c_D\le 2^{-2^m},
+ \qquad
+ \log\log(1/c_D)=\tfrac12D\log 2+O(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $H_j(t)$ for the expression in the supremum. Replacing $t$
+by $1/t$ replaces the coefficient $P_{j-1}$ by $1-P_j$.
+It suffices to impose $H_j(t)\le \xi$ for $0<t\le1$ in each of
+the two list orders. In one order these inequalities are precisely
+\[
+                         P_j\le F_{\xi}(P_{j-1}).
+\]
+Zero entries may be appended to a list. They contribute at most
+zero, while the first positive entry gives a positive value for
+sufficiently small $t$.
+
+The function $F_{\xi}(x)$ is nondecreasing in $x$, and increasing
+$\xi$ by $a>0$ increases it by at least $a/\log2$.
+Moreover $F_{\xi}(x)\ge x+\xi/\log2$. For $\xi>0$ the infimum is a
+minimum, continuous in $(\xi,x)$, since the quotient tends to
+infinity locally uniformly as $t\downarrow0$. Also
+$F_{\xi}(x)\to0$ as $(\xi,x)\to(0,0)$, by first fixing $t$ and then
+letting $t\downarrow0$. Thus $x_m(\xi)+x_L(\xi)$ increases
+continuously from zero to infinity.
+
+If $\phi(p)\le \xi$, summing from either end gives an upper
+bound $x_j(\xi)$ on the mass of the first or last $j$ entries.
+Splitting at $m$ proves $1\le x_m(\xi)+x_L(\xi)$. At equality
+write $x_j=x_j(\xi)$ and prescribe
+\[
+                  p_j=p_{D+1-j}=x_j-x_{j-1}
+                     \quad(1\le j\le L).
+\]
+For odd $D$ the middle entry occurs only once. The list is
+positive and sums to one. At $j\le L$ the inequalities for
+$t\le1$ hold by construction. Since
+$P_{j-1}+P_j=x_{j-1}+x_j\le1$, replacing $t$ by $1/t$
+can only lower $H_j(t)$ for $t\le1$. Symmetry handles the
+other positions. This proves the exact formula.
+
+\paragraph{Upper bound.}
+For $0<t\le1$ put $a_t=\log((1+t)/t)$ and
+$b_t=\log(1+t)/t$. Then $a_t\ge b_t^2$.
+Indeed for $t\le1/2$ we have $a_t\ge\log3>1\ge b_t^2$.
+For $t\ge1/2$ concavity gives
+$b_t\le2\log(3/2)<.82$, while $a_t\ge\log2>.68$.
+Using $\tfrac12\log(1+t^2)\ge t^2/4$ and $b_t\le1$,
+we obtain
+\[
+ \frac{\xi+\tfrac12\log(1+t^2)+x a_t}{t b_t}
+ \ge \frac{(\xi+x)b_t^2+t^2/4}{t b_t}\ge\sqrt{\xi+x}.
+\]
+Hence $x_j(\xi)\ge \xi^{1/2^j}$ for $j\ge1$. At the solution
+$x_m\le1/2$, proving the upper bound when $m\ge1$.
+For $D=1$, $c_1=\tfrac12\log2<1/2$ directly.
+
+\paragraph{Lower bound.}
+Set $q_k=2^{5+k-6\cdot2^k}$ for $k\ge0$. Then
+$q_0=1/2$ and $q_{k+1}=q_k^2/(16\cdot2^k)$.
+Take $\xi=q_{L-1}^2/32=2^{2L+3-6\cdot2^L}$.
+For $0\le k<L$, evaluating at $t=q_k$ gives
+\[
+ F_{\xi}(q_{k+1})
+ \le q_k\,
+ \frac{1/32+1/2+6\log(2)/16}{4/5}
+ <q_k .
+\]
+Here $\xi\le q_k^2/32$,
+$\log(1+1/q_k)\le6\cdot2^k\log2$, and
+$\log(1+q_k)\ge 2q_k/(2+q_k)\ge4q_k/5$.
+The strict inequality follows from $\log2<.7$.
+Starting at $x_0=0\le q_L$ gives $x_L(\xi)<q_0=1/2$,
+so the solution exceeds $\xi$. Taking logarithms twice yields
+the final estimate.
+\end{proof}
+
+\subsection{Which individual distributions occur?}
+\label{sec:marginals}
+The scalar minimization might seem to allow distributions that
+have little to do with stable marriage. In fact a single person's
+distribution is unrestricted apart from positivity and rationality.
+
+\begin{theorem}[realizing one marginal; proved by hand]\label{thm:marginal}
+Let $p_1,\ldots,p_D$ be positive rational numbers summing to one.
+There is a strict complete market in which a specified man has
+exactly $D$ stable partners, occurring in preference order with
+probabilities $p_1,\ldots,p_D$ in a uniformly random stable matching.
+Every other man and every woman has at most three stable partners.
+If $p_{i+1}/p_i=u_i/v_i$ with positive integers $u_i,v_i$, the
+number of people per side can be taken to be
+\[
+                  O\left(D+\sum_{i<D}\log(u_i v_i)\right).
+\]
+\end{theorem}
+\begin{proof}
+The case $D=1$ is immediate. We first construct, for every
+integer $N\ge1$, a rooted binary tree with $N$ ideals and
+$O(\log N)$ nodes. Orient its edges toward the root. The empty
+tree realizes one and the one-node tree realizes two. The
+number at a root is one plus the product of the numbers in
+its child trees, by deciding whether the root is included.
+For $N=2a+1$ use child trees with counts $a$ and two, omitting
+the first if $a=1$. For $N=2a\ge4$ use one child of count
+$2a-1$. This reduces the nonconstant argument by at least
+a factor of two within two levels, adding only a bounded number
+of nodes. Reversing the orientation preserves the count.
+
+Begin at the identity. Write a cycle so that each man receives
+the partner of the next man listed, wrapping around at the end.
+The distinguished man $z$ has successive events
+$E_i=(z,c_i,a_i,b_i)$ for $1\le i<D$, with the three other men
+private to step $i$. Attach a tree of count $v_i$ below $E_i$,
+meeting it at $b_i$, and one of count $u_i$ above it, meeting
+it at $c_i$. Lower trees point toward their roots and upper
+trees away from them. Empty trees need no attachment.
+
+\paragraph{Implementing the trees.}
+Each node is one cycle. For a lower node with $h\in\{0,1,2\}$
+children, use the cycle $(o,f,x_1,\ldots,x_h)$, where the $x_j$
+are the men passed up by its children and $o,f$ are fresh.
+Pass $o$ up to the parent and use $b_i$ as the root's $o$.
+For an upper node with incoming man $x$ use
+$(x,o_1,\ldots,o_h,f)$, with the $o_j,f$ fresh and $o_j$
+passed to child $j$. Start the upper root with $c_i$.
+
+Run the lower trees from children to parents, then the central
+events in order, then the upper trees from parents to children.
+A man passed along an edge carries a woman making her first
+change. Her next change takes her to a man who stops. At $E_i$,
+the partners of $z$ and $b_i$ go to $b_i$ and $a_i$, respectively,
+who stop. The partners of $c_i$ and $a_i$ are fresh and go to
+$z$ and $c_i$. Thus every man except $z$ and every woman makes
+at most two changes. No man returns to a previous partner,
+since inputs from different subtrees have disjoint labels and
+$z$ always receives a fresh partner. The number of men is
+$1+3(D-1)$ plus at most three per tree node.
+
+The event order is generated just by the tree edges, the
+attachments and the central chain. Indeed these give every
+consecutive pair of events on every man's list. At position
+$j$ the first $j-1$ central events are taken. Including $E_i$
+forces its lower tree and leaves $u_i$ choices above. Excluding
+it forces its upper tree out and leaves $v_i$ choices below.
+All these choices are independent once the cutoff is fixed.
+The number at position $j$ is therefore
+\[
+                  \prod_{i<j}u_i\prod_{i\ge j}v_i .
+\]
+Successive ratios are $u_j/v_j$. Proposition~\ref{prop:real}
+converts the construction into the desired market.
+\end{proof}
+For fixed $D\ge2$ this construction has optimal order of magnitude
+in the least common denominator $N$ of the probabilities. Indeed
+each adjacent ratio has numerator and denominator at most $N$
+after reduction, so the construction takes $O_D(\log N)$ men.
+Conversely $N$ divides the count of stable matchings in any
+realization. With at most three stable partners per woman the
+total cost is at most $2n$ and there are at most $n$ events.
+Proposition~\ref{prop:cost} bounds the count by $2^n$, giving
+$n\ge\log_2 N$.
+
+For example, probabilities $(1,3,2)/6$ use ratios $3/1$ and
+$2/3$, giving counts $3,9,6$.
+
+It follows that $c_D$ is also the infimum over uniform
+stable-matching marginals on lists of length $D$; for $D\ge3$ this holds even under a two-sided cap $D$, since in Theorem~\ref{thm:marginal} every other person has at most three stable partners. Indeed $\phi$
+is convex as a supremum of affine functions and is finite, since
+every normalized projection factor is at most $\sqrt2$. It is
+therefore continuous in the relative interior of the probability
+simplex. The minimizer in Proposition~\ref{prop:scalar} lies there,
+so it can be approximated by positive rational vectors. Theorem~\ref{thm:marginal}
+realizes each approximant. Attainment by a market is unnecessary. This statement for one person does not identify the worst simultaneous marginals of an entire market.
+
+\paragraph{Why four participants help.}
+The size of the cycles matters in the preceding construction.
+Consider uniform ideals of a genuine history in which every man
+other than $z$ and every woman has at most two changes. Let $p_j$
+be the resulting probabilities for $z$ in chronological order.
+
+\begin{proposition}\label{prop:arity}
+If all cycles have size at most three, then for $2\le i\le D-2$,
+\[
+                \frac1{n+1}\le\frac{p_{i+1}}{p_i}\le n+1 .
+\]
+For swaps alone every such ratio is one. Consequently a history
+of this type realizing probabilities proportional to $(1,1,N,1)$
+requires $n\ge N-1$ with cycles of size at most three, while cycles of size at most four suffice with
+$n=O(\log N)$ as $N$ grows.
+\end{proposition}
+\begin{proof}
+For an event on $r$ men let $A$ consist of those who have moved
+before and $B$ of those who will move again. Every woman coming
+from $A$ has already moved and must stop at this event. None
+can go to $B$, so $|A|+|B|\le r$. At an interior event $E_i$
+of $z$ both sets contain $z$. Thus at most one other man continues,
+and none in the swap case.
+
+At any event without $z$ the sets $A,B$ are disjoint. If both
+are nonempty they cannot exhaust the event. Otherwise the partners
+of $A$ would permute within $A$, precluding a single cycle. Hence
+at any such event reached from an earlier one at most one man
+continues. Follow the generating relations from $E_i$ to the next
+event on each continuing man's chain. Among ideals stopping just
+after $E_i$ the next event of $z$ is absent, and so is its entire
+future. Outside that future the possible successors of $E_i$
+therefore lie on one path.
+
+Delete the principal filter of $E_i$ from any ideal stopping
+just after it. The result stops just before it. The deleted
+part consists of $E_i$ and a prefix of the path. The total number
+of events is at most $n$ by counting changes of women, so there
+are at most $n+1$ preimages, or one for swaps. Reversal gives
+the other inequality.
+\end{proof}
+This statement uses uniformity over the ideals. The injection
+from an arbitrary profile can select a proper subfamily of them.
+
+\subsection{Large families of stable matchings}
+Let $\mathcal F$ be a nonempty family of stable matchings of a
+single profile. Let $D_v(\mathcal F)$ count the distinct partners
+of $v$ used by this family. Deleting a zero entry from a partner
+distribution leaves $\phi$ unchanged. Its own score is nonpositive
+and all other scores are unchanged. Apply
+Theorem~\ref{thm:strictdegree} to the uniform law on $\mathcal F$
+on each side and average. For every integer $D\ge1$,
+\begin{equation}\label{eq:familydeficit}
+ \log\gamma-\frac{\log|\mathcal F|}{n}
+ \ \ge\ \frac1{2n}\sum_{v\in X\cup Y}c_{D_v(\mathcal F)}
+ \ \ge\ \frac{c_D}{2n}\#\{v:D_v(\mathcal F)\le D\}.
+\end{equation}
+Thus if $|\mathcal F|^{1/n}\to\gamma$, the proportion with at
+most $D$ partners in the family tends to zero for each fixed $D$.
+The mean number of partners consequently diverges. Using just the
+men's inequality in a market with their degrees capped gives
+$\theta_D\le\gamma e^{-c_D}$.
+
+The next result concerns ranks on the full lists of stable
+partners, even for a family using only some of them.
+
+\begin{corollary}\label{cor:tails}
+Fix $k\ge1$ and $0<\delta\le1$. Choose $\xi>0$ so small that
+$2x_k(\xi)\le\delta/2$, with $x_k$ from Proposition~\ref{prop:scalar}.
+In every profile, at most
+\[
+                      \gamma^n \exp(-\xi\delta n/2)
+\]
+stable matchings give at least $\delta n$ men one of their
+first or last $k$ stable partners. The same assertion holds for
+women. In particular, if $s(I)^{1/n}\to\gamma$, the probability
+of this event in a uniform stable matching decays exponentially.
+\end{corollary}
+\begin{proof}
+If the indicated subfamily is nonempty take $\mu$ uniform on it.
+Any man with $\phi(p_i)\le\xi$ has mass at most $2x_k(\xi)$
+in the two ends combined, by the two prefix inequalities of
+Proposition~\ref{prop:scalar}. For a list shorter than $k$ bound
+the entire mass by $x_k$ using the monotonicity of the iterates.
+The sum of the end probabilities is at least $\delta n$. At least
+$\delta n/2$ men must therefore have $\phi(p_i)>\xi$. Apply
+Theorem~\ref{thm:strictdegree} to bound the logarithm of the size
+of the subfamily. Dividing its size by $e^{n\log\gamma-o(n)}$
+gives the last assertion.
+\end{proof}
+In particular, in such a sequence the expected fraction of all
+people assigned to either end tends to zero. This follows by
+letting $\delta$ decrease after taking the limit in $n$.
+
+\section{A quantitative reduction to sparse histories}\label{sec:median}
+
+Write $t$ for the cost of a genuine history on $n$ men and $n$
+women. Thus $t/n$ is the mean number of changes on either side.
+Throughout this section the cost of a set of events is the sum of
+their sizes. A principal ideal includes the event that generates it,
+and the same convention applies to principal filters.
+All logarithms are natural.
+
+The balanced branching argument of Karlin, Oveis Gharan and
+Weber (2018, Lemma~3.1) seeks an element with many
+predecessors and successors in a mixing poset. We count changes,
+so an event contributes its number of participants on one side,
+and take the median using the partners' positions on the other side.
+
+\begin{lemma}[A weighted median]\label{lem:median}
+If $x=t/n>0$, some event has principal ideal and principal filter
+each of cost at least $x(x+2)/8$.
+\end{lemma}
+\begin{proof}
+Let $L$ be a positive integer nearest to $(x+1)/2$. A woman with $d$
+changes has $d+1$ partners, indexed by $r=0,\ldots,d$ in order.
+Give her encounter with partner $r$ the weight
+\[
+                      \min(r+1,d-r+1,L).
+\]
+The sum on her list is at least $L(d+2-L)$. Indeed the loss from
+the constant weight $L$ is at most
+$2\sum_{j=1}^{L-1}j$. Summing over women, some man receives total
+weight $W\ge L(x+2-L)>L$ from his partners.
+
+Read the weights in order along this man's list. The prefix sum
+nearest $W/2$ differs from it by at most $L/2$, since all increments
+are at most $L$. The corresponding cut is internal. Let $e$ be
+the event at which he leaves the last partner before this cut.
+For every partner on the left whose index for him is $r$ on
+\emph{her} list, her first $r+1$ changes lie in the principal ideal
+of $e$, through their separation. For every partner on the right,
+the last $d-r+1$ changes lie in its principal filter, starting with
+their meeting. Here the women on the right necessarily have $r>0$.
+Each woman's events are ordered in the poset since successive
+events involving her share the man currently paired with her.
+All the women on the man's list are distinct. Counting cost on
+the women's side therefore bounds each of the two costs below by
+\[
+ \frac{W-L}{2}\ \ge\ \frac{L(x+1-L)}{2}
+ \ \ge\ \frac{x(x+2)}{8}.
+\]
+\end{proof}
+
+For an integer $K\ge1$ define $A_n(K)$ as the maximum number of
+ideals of a genuine history with $t\le Kn$. Equivalently this is
+the maximum number of stable matchings with at most $(K+1)n$ stable
+pairs. Write $\alpha_K$ for the limiting base of $A_n(K)$, which
+exists by disjoint unions.
+\begin{theorem}[proved by hand]\label{thm:median}
+For every integer $K\ge1$,
+\[
+ M_n\le 2^{1+4n\log(1+2/K)}A_n(K),\qquad
+ \log(\gamma/\alpha_K)\le 4\log(2)\log(1+2/K).
+\]
+\end{theorem}
+
+\begin{proof}
+At an event branch on whether an ideal contains it. Inclusion removes
+its principal ideal and exclusion removes its principal filter.
+Each residual order is a genuine history on the same people.
+A prescribed prefix can be executed first and a prescribed suffix
+last by commuting incomparable events. The remaining interval
+inherits the induced order because a path of comparabilities between
+two of its members cannot leave the interval.
+
+While $x>K$ use Lemma~\ref{lem:median}. Put $b(x)=x(x+2)/8$.
+On a path of the binary tree, a step going from $x$ to $y$ with
+$y>K$ satisfies
+\[
+                  n\int_y^x\frac{dz}{b(z)}
+                 \ \ge\ n(x-y)/b(x)\ \ge\ 1 .
+\]
+There is at most one further step. Integration from $K$ to infinity
+gives $4\log(1+2/K)$. Thus the number of leaves is at most the
+stated power of two, and each has at most $A_n(K)$ ideals.
+
+Taking $n$th roots gives the limiting bound.
+\end{proof}
+\subsection{A reduction with bounded stable degrees}\label{sec:active}
+
+As in the introduction, let $D_n(H)$ be the maximum when every person has at most $H$
+stable partners. By the history reduction this is equivalent
+to requiring fewer than $H$ changes per person. Write $\eta_H$
+for the limit of $D_n(H)^{1/n}$, which again exists by disjoint
+unions.
+
+\begin{theorem}[proved by hand]\label{thm:active}
+For every integer $H\ge1$,
+\[
+ M_n\le 2^{2ng(H)}D_n(H),\qquad
+ g(H)=\frac8H\log(1+H/2)+4\log(1+2/H).
+\]
+In particular $\log(\gamma/\eta_H)=O((\log H)/H)$.
+For the one-sided restriction the corresponding bound is
+$M_n\le 2^{ng(H)}E_n(H)$.
+\end{theorem}
+
+\begin{proof}
+Call a man active if he makes at least $H$ changes in the current
+history. Write $S$ for the active men, $s=|S|$, and $t'$ for their
+total changes. Stop when $s=0$. Otherwise put $x=t'/n$ and take $L$
+as in Lemma~\ref{lem:median}. Restrict each woman's chronological
+list to her partners in $S$. On a restricted list with $c$ partners
+use the weights
+\[
+                \min(r+1,c-r,L),\qquad 0\le r<c.
+\]
+The sum is at least $L(c+1-L)$, valid also when $c=0$.
+There are $t'+s$ encounters on the restricted lists. Thus some
+active man has total weight
+\[
+                W\ge L+\frac{n}{s}L(x+1-L)>L .
+\]
+Choose the cut on his list as in the weighted median lemma.
+
+In the principal ideal, a woman on the left contributes the
+departures from her first $r+1$ active partners, including
+the chosen man. In the filter, a woman on the right contributes
+the arrivals at her last $c-r$ active partners, starting with
+the chosen man. Each departure or arrival counts as one change
+by an originally active man, even if the other endpoint of
+this move on the woman's list is inactive. Different women
+give distinct changes in each separate count. A man cannot
+become active under deletion. Thus both branches decrease
+the current active cost $t'$ by at least
+\[
+ \frac{W-L}{2}\ \ge\ \frac ns\frac{x(x+2)}8
+ \ \ge\ \frac{\max(H,x)(x+2)}8 ,
+\]
+where $t'/s\ge H$ and $s\le n$. Integrating as before, the depth
+of this tree is bounded by
+\[
+             n\int_0^\infty\frac{8\,dz}{\max(H,z)(z+2)}
+             =ng(H).
+\]
+Repeat with the sexes exchanged at each leaf. The first restriction
+persists, giving the announced bound on levels and hence on leaves.
+\end{proof}
+
+\subsection{Intervals at fixed preferences and the pair threshold}
+\label{sec:threshold}
+
+The preceding bounds were proved by counting residual histories.
+Here we return to the actual stable matchings of the given profile.
+The distinction matters because the injection of
+Proposition~\ref{prop:cost} need not exhaust the ideals.
+
+\paragraph{From families to whole profiles.}
+Let $\mathcal F$ be any nonempty family of stable matchings of a
+profile $I$. Write $U(\mathcal F)$ for the union of its pairs.
+There exists a profile on the same people whose stable pairs are
+exactly $U(\mathcal F)$ and in which every member of $\mathcal F$
+remains stable.
+
+Indeed, on every list put partners used by $\mathcal F$ first,
+preserving the order within each of the two groups. A used pair
+blocking a member of $\mathcal F$ would have blocked it before,
+and an unused pair ranks below both current partners. Now suppose
+a stable matching of the modified profile contains an unused pair.
+Both endpoints strictly prefer their partners in any fixed member
+of $\mathcal F$. This is impossible for an edge of one of two
+stable matchings of the modified profile. In the men-better matching of the two, the man
+would choose his other partner but the woman would receive her worse
+partner, the man himself, contrary to the lattice property in the
+proof of Proposition~\ref{prop:cost}.
+
+Thus maximizing the size of a family subject to a pair budget or
+a stable-degree cap gives the same maximum as imposing the
+restriction on a whole profile. This argument preserves the union
+of the pairs. It can add matchings, as happens when $\mathcal F$
+consists of the two extremes of a product of two independent
+two-by-two markets with two stable matchings each.
+
+\paragraph{The finite partition bound.}
+For $1\le D\le n$ we claim
+\begin{equation}\label{eq:interval}
+       \frac{M_n}{D_n(D)}\ \le\ \Pi_n(D)\ \le\ 2^{2ng(D)} .
+\end{equation}
+The left inequality follows by partitioning a maximizing market,
+since the observation above bounds the size of each interval by
+$D_n(D)$. To prove the right inequality keep the original preferences
+fixed. Run the two-sided tree of Theorem~\ref{thm:active} with
+$H=D$ and route every stable matching by its injected ideal.
+
+Each decision is a rank constraint in the original lattice.
+For a cycle of a chain step $A<B$, choose any man $i$ changing
+in that cycle and let $r_i(Z)$ be his partner's rank in $Z$.
+Inclusion is equivalent to $r_i(Z)\ge r_i(B)$ and exclusion to
+$r_i(Z)\le r_i(A)$, by Proposition~\ref{prop:cost}. Reordering
+incomparable events leaves these tests unchanged. Thus each nonempty
+leaf is the intersection of the stable lattice with coordinate
+bounds. It is closed under meet and join, and every stable matching
+between its least and greatest elements satisfies all its tests.
+It is therefore an interval in the original lattice.
+
+By Lemma~\ref{lem:residual}, put the forced events first and the
+excluded events last. Each matching at the leaf is a cut after the
+forced prefix and an ideal of the remaining history. On each side
+the partner at the start of the residual history and at most $D-1$
+subsequent changes supply all partners used at the leaf. This
+proves \eqref{eq:interval}. In particular, every nonempty
+$\mathcal F$ has a subfamily of size at least
+$2^{-2ng(D)}|\mathcal F|$ with at most $D$ partners per person,
+without changing any preferences.
+
+\begin{proof}[Proof of the equivalences in Theorem~\ref{thm:threshold}]
+If $B_n/n\to\infty$, then $h_n\to\infty$ and $g(h_n)\to0$,
+so \eqref{eq:interval} gives \textup{(iii)}. Conversely, the same
+display and $nh_n\le B_n$ give
+\[
+       M_n/\Pi_n(h_n)\le D_n(h_n)\le S_n(B_n)\le M_n .
+\]
+Taking $n$th roots shows that \textup{(iii)} implies \textup{(ii)}.
+
+If \textup{(i)} fails, $B_n\le Cn$ on an infinite subsequence
+for some fixed $C\ge1$. At least half the men in every admissible
+market have at most $\lceil 2C\rceil$ partners. Apply
+Theorem~\ref{thm:strictdegree} on the men's side to the uniform
+law on the stable matchings. Along that subsequence,
+\[
+     S_n(B_n)^{1/n}\le
+          \gamma\exp(-c_{\lceil 2C\rceil}/2)<\gamma .
+\]
+This contradicts \textup{(ii)} and completes the proof.
+\end{proof}
+
+\subsection{How many intervals are necessary?}
+\label{sec:rounds}
+
+The logarithm in the bound on the number of intervals is necessary.
+For every integer $r\ge1$ we have
+\begin{equation}\label{eq:rounds}
+          \Pi_n(D)\ \ge\ (r+1)^{\lfloor n/(D+r)\rfloor}.
+\end{equation}
+The lower bound applies even to overlapping interval covers and
+even if only the men have a degree cap.
+
+\begin{proof}
+In a block with $D+r$ people on each side, start with pairs
+$(a_i,x_i)$ for $1\le i\le r$ and $(b_j,y_j)$ for $1\le j\le D$.
+In round $i$, man $a_i$ swaps partners successively with
+$b_1,\ldots,b_D$ in that order. After round $i$ the partners of
+$b_1,\ldots,b_D$ are the first $D$ entries of
+\[
+                    x_i,x_{i-1},\ldots,x_1,y_1,\ldots,y_D .
+\]
+Indeed each round inserts $x_i$ at the front and drops the last
+entry. Each $b_j$ therefore sees distinct partners throughout.
+Man $a_i$ sees $x_i$ followed by the $D$ distinct partners held
+by the $b_j$ at the start of his round. This is a genuine history.
+
+Use Proposition~\ref{prop:real} to realize the history. Mark the
+initial matching and the matching at the end of each round. These
+$r+1$ matchings form a chain. An interval containing two of them
+contains all the cuts of at least one complete round, so some man
+has $D+1$ partners in it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.56cm,font=\small]
+\foreach \j in {1,...,5}{
+  \node[text=navy] at (\j,2.85) {$b_{\j}$};
+}
+\foreach \r in {0,1,2}{
+  \node[anchor=east,font=\small\sffamily,text=muted] at (.15,2-\r)
+    {Round \r};
+  \foreach \j in {1,...,5}{
+    \ifnum\j>\r
+      \pgfmathtruncatemacro{\k}{\j-\r}
+      \fill[navy!5] (\j-.46,2-\r-.41) rectangle (\j+.46,2-\r+.41);
+      \node at (\j,2-\r) {$y_{\k}$};
+    \else
+      \pgfmathtruncatemacro{\k}{\r-\j+1}
+      \fill[teal!16] (\j-.46,2-\r-.41) rectangle (\j+.46,2-\r+.41);
+      \node[text=teal] at (\j,2-\r) {$x_{\k}$};
+    \fi
+  }
+}
+\node[anchor=west,text=navy] at (5.85,2.85) {Last partner of $a_i$};
+\node[anchor=west,text=muted] at (5.85,2) {Initial matching};
+\node[anchor=west] at (5.85,1) {$a_1$ leaves with $y_5$};
+\node[anchor=west] at (5.85,0) {$a_2$ leaves with $y_4$};
+\end{tikzpicture}
+\caption{The three marked matchings for $D=5$ and $r=2$.
+Each row shows the partners of the five men $b_j$. During the first
+round $a_1$ visits $x_1,y_1,\ldots,y_5$.}\label{fig:rounds}
+\end{figure}
+
+Take $\lfloor n/(D+r)\rfloor$ independent blocks and leave the
+remaining couples fixed. Mark every product of marked matchings.
+Two distinct products in an interval would force their meet and
+join into it. In a block where the products differ, vary that
+coordinate between its two marked endpoints while keeping all
+other blocks at the meet. The interval then contains every cut
+of a complete round in that block. Hence each permitted interval
+contains at most one marked product. This proves \eqref{eq:rounds}.
+\end{proof}
+
+For $2r+1\le D$ this construction needs exactly the indicated
+number of intervals, even with caps on both sides. In one block
+the events form an $r$ by $D$ grid ordered along rows and columns,
+since $a_i$ participates in row $i$ and $b_j$ in column $j$.
+An ideal has weakly decreasing row lengths. Group ideals by the
+number of full rows. Each group is an interval, with remaining
+row lengths between zero and $D-1$. Thus each $a_i$ has at most
+$D$ partners in the group. Each $b_j$ changes once per round and
+each woman at most twice per round. Products of these intervals
+give the desired partition.
+
+Taking $r=D$ and using $\lfloor n/(2D)\rfloor\ge n/(4D)$ for
+$n\ge2D$ proves the lower estimate in Theorem~\ref{thm:threshold}.
+The upper estimate follows from \eqref{eq:interval}. More precisely,
+if $D\to\infty$ and $n/D\to\infty$, taking
+$r=\lfloor D/\log D\rfloor$ gives
+\[
+      \log\Pi_n(D)\ge (1-o(1))\,\frac{n\log D}{D}.
+\]
+The construction forces many intervals by separating marked
+matchings. It gives no corresponding lower estimate for the loss
+in the exponential growth rate under a degree cap.
+
+\subsection{Strict improvement at every degree step}
+The program \texttt{insertcheck.py} compares the inner product
+formula with direct counting for $6{,}052$ choices of histories
+and insertions through order four. The following improvement
+uses the formula with some of the insertions omitted.
+
+\begin{corollary}\label{cor:steps}
+For the two-sided stable-degree maxima and the mean-cost maxima,
+\[
+  D_{2n}(D+1)\ge D_n(D)^2\exp(2nc_D/D),\qquad
+  A_{2n}(K+1)\ge A_n(K)^2\exp(nc_{2(K+1)}).
+\]
+In particular
+\[
+   \log(\eta_{D+1}/\eta_D)\ge c_D/D,\qquad
+   \log(\alpha_{K+1}/\alpha_K)\ge c_{2(K+1)}/2 .
+\]
+With a degree cap on only one side the first logarithmic
+increment is at least $c_D$.
+\end{corollary}
+\begin{proof}
+Take a maximizing history and the uniform distribution on its ideals. The proof of
+Theorem~\ref{thm:strictdegree} allows insertions on any
+subset of men. Each omitted man contributes a constant factor
+one to the count of assignments of the new events, so simply
+omit his vector from the tensor product.
+
+At degree bound $D$ let each man nominate the woman at the
+position maximizing his score in $\phi$, with its optimal $t$.
+Such a maximum exists. Each score tends to zero or minus infinity
+at the two ends of the parameter range, while some score is
+positive. Any woman is
+nominated at most $D$ times. Keep one nomination per distinct
+woman, hence at least $n/D$ nominations. Insert swaps only
+there. Each copy of each person gains at most one change,
+since an insertion exchanges precisely the two copies of
+the nominated woman. The resulting degree bound is $D+1$.
+With the degree bound on men alone, keep all nominations.
+
+At cost at most $Kn$ at least $n/2$ men have at most
+$2(K+1)$ partners. Insert at their chosen positions. The
+new cost is at most $2Kn+2n$ and the total logarithmic gain
+over the initial product is at least $nc_{2(K+1)}$.
+Taking roots and passing to the limits proves the assertions.
+\end{proof}
+
+\subsection{A degree step retaining almost all of the scalar bound}
+\label{sec:weightedstep}
+
+\begin{corollary}\label{cor:weightedstep}
+For $D\ge1$ there is a number $R_D$ with
+\[
+  1\le R_D\le 1+\frac{3D\sqrt{c_D}}{2\log 2}
+\]
+such that
+\[
+ D_{2n}(D+1)\ge D_n(D)^2\exp(2nc_D/R_D),\qquad
+ \log(\eta_{D+1}/\eta_D)\ge c_D/R_D.
+\]
+In particular $c_D/R_D=(1-o(1))c_D$ as $D\to\infty$.
+\end{corollary}
+
+\begin{proof}
+For $D=1$ insert a swap at every man's sole partnership and
+take $R_1=1$. Suppose $D\ge2$. For the symmetric minimizing
+list of Proposition~\ref{prop:scalar} choose $t_j\le1$ attaining
+the infimum for $x_j=F_{c_D}(x_{j-1})$ on the first half.
+Use $t_{D+1-j}=1/t_j$ on the second half.
+When $D$ is odd, use $t_j=1$ at the middle position. Indeed, with equal
+tail masses $z$, the derivative of its score with respect to
+$\log t$ is
+\[
+ \frac{1-t}{1+t}\left(z+\frac{t}{1+t^2}\right).
+\]
+Thus every chosen score on this list equals $c_D$.
+
+Put $a_j=\log(1+1/t_j)$, $b_j=\log(1+t_j)$ and choose
+positive weights summing to one by
+$w_j b_j=w_{j+1}a_{j+1}$ for $1\le j<D$.
+Reflection exchanges $a_j$ with $b_{D+1-j}$, so the weights
+are symmetric. They decrease weakly towards the middle since
+$b_j\le\log2\le a_{j+1}$ when both positions are in the
+first half, including a possible middle position.
+For any probability list of length $D$ with partial sums $P_j$,
+the scores
+\[
+    H_j=b_jP_j-a_jP_{j-1}-\tfrac12\log(1+t_j^2)
+\]
+satisfy $\sum_j w_jH_j=c_D$. Indeed the intermediate
+partial sums cancel, and the constant is determined by the
+minimizing list.
+
+Take the uniform distribution on the stable matchings of a
+profile attaining $D_n(D)$, so its entropy is $\log D_n(D)$.
+Apply the identity to each man's partner distribution.
+For a list of length at least two, pad with zeros between its
+first and last entries. For a singleton keep its entry first
+and append zeros. Drop the padded positions, whose scores
+are nonpositive. Removing them leaves the scores of all actual
+positions unchanged at their assigned parameters. Give each actual
+edge at padded position $j$ weight
+$w_j$ and value $H_j$. The total weighted value is at least
+$nc_D$, and each man has total weight at most one.
+
+Each woman with at least two stable partners receives exactly
+one first-position and one last-position edge, since both
+endpoint assignments are bijections. These edges are distinct
+and no singleton man is incident with her. A singleton partner
+on either side forces both people to be singletons, in which case
+the one actual edge has weight $w_1$. Thus the
+total weight at a woman is at most
+\[
+                  R_D=2w_1+(D-2)w_2\ge1 .
+\]
+The inequality follows by bounding all interior weights by $w_2$.
+After division by $R_D$ the weights form a fractional matching.
+A maximum-value extreme point of this polytope is integral.
+Indeed a cycle of fractional edges permits alternating small
+perturbations of both signs, since the graph is bipartite.
+If these edges form a nonempty forest, a leaf-to-leaf path
+permits the same perturbations since both leaves have slack.
+Hence there is a matching of value at least $nc_D/R_D$.
+
+Insert the swaps only at these matched partnerships.
+Every copy of every person gains at most one change.
+The projection argument of Theorem~\ref{thm:strictdegree},
+using the specified $t_j$ on the selected men and omitting
+the other tensor factors, gives the finite inequality.
+Taking roots and limits gives the rate inequality.
+
+Finally $R_2=1$. For $D\ge3$, $a_2\ge\log2$.
+The first score is maximized in the interior of $(0,1)$
+since $x_1\le1/2$, so
+$x_1=t_1(1+t_1)/(1+t_1^2)\ge t_1$.
+Testing $F_{c_D}(0)$ at $t=\sqrt{c_D}$ gives
+$x_1\le3\sqrt{c_D}$. Hence
+$w_2=w_1 b_1/a_2\le 3\sqrt{c_D}/(2\log2)$.
+This gives the claimed estimate, and Proposition~\ref{prop:scalar}
+implies $D\sqrt{c_D}\to0$.
+\end{proof}
+
+\section{A sharp estimate from the degrees on one side}
+\label{sec:star}
+\begin{theorem}[one-sided cap of four; computer-assisted]\label{thm:star}
+Suppose each man has at most four stable partners. Let $n_j$ be
+the number of men with $j$ stable partners. Then
+\[
+                  s(I)\le 2^{n_2/2}7^{n_3/4}10^{n_4/4}.
+\]
+There is no assumption on the women's stable degrees. Equality
+is attainable whenever $n_2$ is even and $n_3,n_4$ are multiples
+of four. The analogous statement holds for women.
+\end{theorem}
+
+\paragraph{Sharp examples.}
+Keep a single pair fixed for degree one. For degree two use a
+single swap of two men. For degrees three and four start from
+the identity on four men and successively run the following
+layers of disjoint swaps, stopping after the second or third
+layer respectively.
+\[
+ \begin{array}{c|cc|c}
+  \text{layer}&\multicolumn{2}{c|}{\text{swaps}}&
+                       \text{partners after both swaps}\\
+  \hline
+  1&(1,2)&(3,4)&2,1,4,3\\
+  2&(1,3)&(2,4)&4,3,2,1\\
+  3&(1,2)&(3,4)&3,4,1,2
+ \end{array}
+\]
+There are no returns. Each event above the first layer requires
+both events of the preceding layer. Starting with one empty ideal,
+each new layer adds three choices, giving seven or ten ideals.
+Each example has the same degrees on the two sides. Apply
+Proposition~\ref{prop:real} and take disjoint copies. Together
+with the upper bound this gives both rates for caps $1$ through
+$4$ stated in the introduction. For the two-sided values $\eta_2,\eta_3,\eta_4$ this was already proved by Abdul-Hadi (2026c, Theorem~1.1) with the same examples, whose equality components (Abdul-Hadi, 2026c, Theorem~2.1) are those of Corollary~\ref{cor:weightedstability}; the one-sided values $\theta_2,\theta_3,\theta_4$ are not covered there. The elimination in \eqref{eq:norm} follows the same iterated Cauchy--Schwarz principle as Abdul-Hadi (2026c, Section~4.3).
+
+\subsection{Factorization of the count}
+By Proposition~\ref{prop:cost} it suffices to bound $J(P)$ for a
+genuine history with $d_i\le3$ changes per man. The target factor
+per man of $d$ changes is
+\[
+ u_0=1,\qquad u_1=\sqrt2,\qquad u_2=7^{1/4},\qquad u_3=10^{1/4}.
+\]
+Represent each event by one binary variable. A choice is an
+ideal exactly when the bits in chronological order on each man's
+chain are nonincreasing. Partition the men into blocks. An event
+is external to a block it meets if it also meets another block.
+For each block $B$ let $f_B(z_B)$ count assignments to its internal
+events consistent with the incident external bits $z_B$ and all its
+men's chains. The squared norm $\|f_B\|_2^2=\sum_{z_B} f_B(z_B)^2$
+counts pairs of local choices agreeing at the boundary. We have
+\begin{equation}\label{eq:norm}
+ J(P)=\sum_z\prod_B f_B(z_B)\le\prod_B\|f_B\|_2 .
+\end{equation}
+Indeed every summed variable occurs in at least two factors.
+Eliminate it by Cauchy--Schwarz on two factors and by the maximum,
+bounded by the Euclidean norm, on the others involving it.
+Iterating gives exactly the indicated norms. The inequality also
+holds for nonnegative factors after intermediate summations.
+
+The main difficulty is a man with two changes. His squared norm
+as a singleton with two external events is three, above the target
+$\sqrt7$. We first construct small blocks, then include or eliminate
+the remaining two-change singletons before applying \eqref{eq:norm}.
+
+\subsection{The blocks}
+Call a man with three changes cubic. Have each cubic man designate
+one other man at his middle event, keeping that event as the label
+on their edge; if both endpoints designated each other, keep the label chosen by the endpoint that becomes the leaf. Take an inclusion-minimal set of these undirected
+edges covering the cubic men. Each retained edge has a cubic
+endpoint of graph degree one, since otherwise deleting it would
+still cover the required vertices. Every nontrivial component is
+therefore a star. On a single edge choose a cubic endpoint as leaf.
+
+All leaves are cubic. At most one edge of a star can be labeled
+by an event other than its leaf's middle event. Such an edge must
+have been designated by the center at its own middle event.
+If a star has at least three leaves and two use the same center
+event, split those two leaves off as a pair linked by that event.
+It is a middle event for at least one of them, so choose that one
+as the new leaf. The original center keeps at least one leaf.
+Repeating leaves cores of size at most four, with three distinct
+center events when there are three leaves.
+
+Among ungrouped two-change men take a maximal matching of the
+graph joining men who share an event. Keep these matched pairs
+as additional cores. Make every remaining man with zero or one
+change a core by himself. Call the two-change men still ungrouped
+\emph{residual}. No two residual men share an event, so their pairs
+of variables are disjoint. Each such variable meets a core.
+
+If both events of a residual man have all their other participants
+in a single common core, attach him to that core. We call this
+attachment a \emph{loop}. Its two external events now become
+internal. Carry out all loops before processing other residual men.
+The following local calculation is the only computer-assisted part
+of the proof of Theorem~\ref{thm:star}.
+
+\begin{lemma}[local calculation; computer-assisted]\label{lem:table}
+For a core with any admissible loops, the squared norm $S$ of its
+factor satisfies $S^2\le Q$, where $Q$ is the product of $u_d^4$
+over its men, including those in loops. If equality fails and there
+are $p$ men, then $50S^2\le(50-p)Q$.
+\end{lemma}
+\begin{proof}
+A singleton core has at most one event and cannot carry a loop.
+The following table gives the maxima in a relaxation for all other
+cores. The string in the first column lists the number of changes
+of the center and then the other men. The row 22 is an additional
+matched pair. A dash means that the loop count is impossible.
+\begin{center}
+\begin{tabular}{c@{\qquad}rrrrr}
+\toprule
+&\multicolumn{5}{c}{Maximum $S$ by number of loops}\\
+\cmidrule(lr){2-6}
+Core &0&1&2&3&4\\
+\midrule
+22 &7&16&---&---&---\\
+13 &6&16&---&---&---\\
+23 &8&20&36&---&---\\
+33 &10&25&64&---&---\\
+133 &16&25&64&---&---\\
+233 &25&57&144&144&---\\
+333 &29&72&160&256&---\\
+3333 &78&196&432&1024&1024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the complete rules for reproducing the table. Give each
+man an ordered list of slots, one per change. For each leaf mark
+a pair of slots, one at the center and one on that leaf, which must
+be used by the same event. The leaf's slot must be middle, except
+possibly once, when the center is cubic and its slot is its middle one. If there are
+three leaves their center slots are distinct. For 22 simply mark
+any one common event. In chronological enumeration it suffices to
+order identical-length leaves by their marked slot pairs.
+
+At each step take the next slot on any nonempty subset of men
+with slots left. The two slots of a marked pair must be used
+together or neither used. Mark this event internal or external.
+Internal events require at least two men. Forbid two internal
+swaps of the same two men consecutive on both their chains,
+since they would undo each other. Continue until all slots
+are exhausted. These rules allow extra local orders and retain
+every actual order.
+
+Choose any disjoint pairs of external events as loops. A loop
+cannot join two occurrences meeting just the same single core man
+consecutively on his chain, since that would again undo a swap.
+For each assignment to the core events satisfying all cutoffs, keep
+it precisely when each loop has first bit at least its second.
+Group the kept assignments by the bits on the unpaired external
+events. The sum of squares of the group sizes is $S$.
+There are at most twelve core slots. Each marked leaf saves one
+event, so there are at most nine events and four loops.
+
+The program \texttt{weighted.cpp} performs this chronological
+enumeration. A second program \texttt{weighted\_partitions.py}
+instead partitions the slots into equivalence classes, rejects
+cyclic orders, chooses permitted internal markings, then orients
+and adds disjoint loops without introducing cycles. It enumerates
+cutoff positions per man and checks consistency on shared slots.
+The $3{,}075{,}601$ resulting marked configurations give the same
+table. Comparing each entry with $Q$ proves the assertion, using
+the next smaller integer for a strict case in an equality cell.
+Only 22 and 33 with no loops can attain equality among these rows.
+
+For later use, retain the assignments with $S^2=Q$. Both programs
+check that an equality pair has a single shared event, internal
+to the pair, with all other events external and unshared.
+If each man changes $d$ times and this meeting is in slots $i,j$
+(numbered from one), its two possible bits yield boundary supports
+of sizes $ij$ and $(d+1-i)(d+1-j)$. They overlap only when each
+chain stops immediately next to the meeting. Thus one entry is
+two and all other positive entries are one. In particular
+$S=ij+(d+1-i)(d+1-j)+2$. With the two men labeled, equality for
+$d=2$ occurs at $(1,1)$ or $(2,2)$, giving four positive entries.
+For $d=3$ it occurs in the five cases $i=2$ or $j=2$, giving
+seven positive entries.
+\end{proof}
+
+\subsection{Eliminating the remaining men}
+A remaining residual man on variables $x,y$ contributes the
+indicator of $x\ge y$ in chronological order. If each variable
+meets at least two other blocks, discard this indicator for an
+upper bound. Otherwise rename the variables so that $x$ meets
+just one other block $B$. Sum over $x$, incorporating the
+indicator into the factor of $B$. When $y$ is absent from $B$,
+this replaces an index $x$ by $y$ using the matrix
+\[
+              \begin{pmatrix}1&0\\1&1\end{pmatrix}
+\]
+or its transpose. The norm increases by a factor of at most its
+largest singular value $\tau=(1+\sqrt5)/2<7^{1/4}$.
+If $y$ is already present, use Cauchy--Schwarz pointwise for each
+$y$, with factor at most $\sqrt2$. In this case $y$ also occurs
+elsewhere since the loop case was already handled.
+
+Every remaining variable still occurs in at least two blocks.
+Other residual men use disjoint variables, so the operations do
+not change their incidences. Applying \eqref{eq:norm} after all
+operations proves the asserted product bound, completing the
+proof of Theorem~\ref{thm:star}. \hfill$\square$
+
+\subsection{Equality and stability for the weighted bound}
+
+\begin{corollary}\label{cor:weightedstability}
+In a genuine history let $n_j$ count men with $j$ stable partners in
+its realization, and suppose $n_j=0$ for $j>4$. Join two men
+who participate in a common event. Set aside isolated vertices and
+the following components, specified by their size, common number
+of changes per man and number of ideals, respectively.
+\[
+                         (2,1,2),\qquad (4,2,7),\qquad (4,3,10).
+\]
+If $r$ men remain, then
+\[
+             J(P)\le 2^{n_2/2}7^{n_3/4}10^{n_4/4}\exp(-r/4000).
+\]
+Thus the listed components and isolated vertices characterize
+equality for histories. For profiles, equality requires in
+addition that the history injection be onto.
+\end{corollary}
+
+\begin{proof}
+Counts multiply over the components. Remove all those set aside
+and write $n=r$ for the remaining order. Use the blocks in the
+weighted proof, first attaching all loops to their cores. Call a
+resulting block perfect if its norm attains the product of its
+men's weights. The local calculation gives only three possibilities.
+\begin{itemize}
+\item A singleton with one change has the all-ones vector of length two.
+\item A pair with two changes each has two external variables and
+matrix $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$
+up to reversal of indices.
+\item A pair with three changes each has four external variables
+and seven assignments of positive weight.
+\end{itemize}
+Every external variable of each perfect block takes both values,
+as the empty and full local ideals witness. Every nontrivial
+flattening of such a tensor into a matrix has rank at least two.
+For two variables use the determinant. For four variables a rank-one
+matrix would have rectangular support, whereas seven is prime and
+each projection has at least two values.
+
+\paragraph{Accounting for the changes of blocks.}
+Mark every imperfect block. If $S$ is its squared norm, $Q$ the
+product of the fourth powers of its men's weights, and $p$ its size,
+the local table gives $50S^2\le(50-p)Q$. For the two equality rows
+use the next smaller integer for $S$ when the block is imperfect.
+Thus the logarithmic loss $\tfrac14\log(Q/S^2)$ is at least $p/200$.
+
+Process the remaining two-change singletons as in the weighted
+proof. At an absorption mark the receiving block. When discarding
+a singleton's indicator because both variables meet at least two
+other blocks, mark one of the other blocks at each variable.
+These variables are disjoint between singletons. Every surviving
+variable touched by this procedure is incident with a marked block.
+An absorbed man now counts as a member of the receiving block.
+Each operation costs at most the golden ratio
+$\tau=(1+\sqrt5)/2$ in the norm bound, giving a logarithmic loss
+of at least $1/200$, since $\tau^4<.98\cdot7$.
+Each operation accounts for the residual man and at most four
+previously unmarked core men, since a perfect block has size at
+most two. Count all men in marked blocks and all the discarded
+singletons, each once, and denote their number by $b$.
+The preceding losses total at least $b/1000$. Marked blocks
+have at most $3b$ external incidences since an absorption never
+increases the number of variables of the receiving block.
+
+\paragraph{Contractions.}
+Every unmarked block is still perfect. Call it high if some
+incident variable meets at least three blocks, and low otherwise.
+Let $t$ count the high blocks. On low blocks join two which share a
+variable and choose a maximal matching of size $m$. For each matched
+pair sum out all its shared variables. None is incident with a third
+block. This contraction is $AB^{\mathsf T}$ for matrices indexed by
+unshared and shared variables. Equality in
+\[
+       \|AB^{\mathsf T}\|_F^2\le \|A\|_F^2\|B\|_F^2
+\]
+would require all nonzero rows on the two sides to be proportional.
+Thus both blocks would share all their variables. In that case they
+form a component of the original history, since no surviving variable
+touched by an absorption or discard lies between unmarked low blocks
+and no variable of an unmarked block was removed. Equality would give
+one of the three components already set aside. The inequality is
+therefore strict. The squared norms are integers with product at most
+$100$, giving logarithmic loss at least
+$\tfrac12\log(100/99)>1/200$ per matched pair.
+
+Eliminate remaining variables meeting two blocks first, then those
+meeting three or more. The contractions just made do not affect
+the latter variables. At each variable of arity at least three,
+choose two blocks uniformly to use in Cauchy--Schwarz, bounding
+each other factor by its maximum followed immediately by its
+Euclidean norm. Every high block has a last variable of this kind
+and has probability at least $1/3$ of using a maximum there. The
+two entries at that time are positive with integer squares summing
+to at most ten, since all intermediate factors are ordinary partial
+norms with loss factors kept outside. Thus the expected logarithmic
+loss per high block is at least $\tfrac16\log(10/9)>1/60$.
+Some choice realizes at least this total expected loss.
+
+Each unmatched low block has at least as many variables as men.
+By maximality each of its variables meets one marked, high or
+matched block. The latter classes offer at most $3b$, $3t$ and
+$6m$ incidences respectively, since a high block uses at least
+one of its four possible incidences at a variable of arity at
+least three and a matched block uses at least one within its pair.
+Consequently
+\[
+    n\le b+2t+4m+3b+3t+6m=4b+5t+10m,\qquad
+    \frac b{1000}+\frac t{60}+\frac m{200}\ge\frac n{4000}.
+\]
+This proves the claim.
+\end{proof}
+\section{Consequences and questions}\label{sec:closing}
+
+For caps on both sides, Theorem~\ref{thm:active} and the insertion
+inequality give the explicit interval
+\[
+ c_D \le \log(\gamma/\eta_D)\le
+ 2\log(2)\left(\frac8D\log(1+D/2)+4\log(1+2/D)\right).
+\]
+The right side can be halved for a one-sided restriction.
+An analogous argument gives
+$c_{2(K+1)}/2\le\log(\gamma/\alpha_K)\le4\log(2)\log(1+2/K)$
+for the mean cost. The doubly exponential decay of $c_D$
+leaves a wide gap. Joint constraints on partner distributions
+might strengthen the lower bound.
+
+\paragraph{A comparison at equal total degree.}
+Take the three swaps
+$(1,2),(2,3),(3,4)$ from the identity. The men have degrees
+$(2,3,3,2)$, while the women have degrees $(4,2,2,2)$. The three
+events form a chain. The two bounds and the actual count are
+\[
+ \underbrace{4}_{\text{actual count}}
+ <\underbrace{2^{3/2}10^{1/4}}_{\text{women}}
+ <\underbrace{2\sqrt7}_{\text{men}}.
+\]
+Both sides have ten incidences. The minimum of the two products
+is strictly smaller than their geometric mean in Abdul-Hadi (2026c).
+Disjoint copies amplify this ratio exponentially.
+
+\paragraph{Open problems.}
+Do the two degree restrictions give the same exponential rate at
+every cap? They agree through four. At five the one-sided problem
+permits four changes per man and arbitrarily many stable partners
+per woman. For the interval problem,
+what is the leading constant in $\log\Pi_n(D)$ on the scale
+$n\log D/D$ as $D$ and $n/D$ grow? The estimates here give lower
+and upper constants $1$ and $16\log 2$. For the rate gap
+$\log(\gamma/\eta_D)$, even the necessity of the logarithmic factor
+in the upper bound remains open.
+
+\section{Limits of the results}\label{sec:limits}
+The unrestricted rate $\gamma$ is not determined here. The results compare restricted rates with $\gamma$; they do not improve the known bounds on $\gamma$, the best of which known to us is $2.575^n$ (Abdul-Hadi, 2026d), after $2.586559^n$ (Atashbar, 2026, Theorem~2). Theorem~\ref{thm:threshold} concerns growth rates and the order of $\log\Pi_n(D)$; it does not give the maximum under a pair budget at a fixed $n$. The leading constant in $\log\Pi_n(D)$ on the scale $n\log D/D$ is known only to lie between $1$ and $16\log 2$. The construction of Section~\ref{sec:rounds} forces many intervals but gives no lower estimate for the loss in the growth rate under a degree cap.
+
+The two estimates for $\log(\gamma/\eta_D)$ in Section~\ref{sec:closing} are far apart. The lower estimate $c_D$ decays doubly exponentially in $D$, while the upper estimate is of order $(\log D)/D$; whether the logarithmic factor is needed is open. The scalar minimization behind $c_D$ imposes no condition on which partner distributions can occur simultaneously, and Theorem~\ref{thm:marginal} concerns one person only. Corollary~\ref{cor:tails} concerns ranks among stable partners, not positions on the submitted lists.
+
+The exact rates are known for caps one to four only. Theorem~\ref{thm:star} needs a cap of four on one side. Whether the one-sided and two-sided restrictions give the same rate at every cap is open. For profiles, equality in Corollary~\ref{cor:weightedstability} requires in addition that the history injection be onto.
+
+The proof of Lemma~\ref{lem:table}, and hence of Theorem~\ref{thm:star}, Corollary~\ref{cor:weightedstability} and the values for $D=3,4$ in Theorem~\ref{thm:hierarchy}, uses a finite computation made by two separate programs. It has not been formalized in a proof assistant.
+
+\appendix
+\section{Programs}\label{app:programs}
+All programs and their saved outputs are in the folders \code{code} and \code{results} of the repository named in the last section; \code{code/README.md} gives for each program the command, the run time and the statement it supports. The Python programs use the standard library only, except the optional search \code{find\_weights.py}, which needs NumPy and SciPy; they test their claims with assertions and must be run with assertions enabled (for example \code{python3 -I code/rounds.py}). The two C++ programs use the C++17 standard library and two GCC built-in functions; with Microsoft C++ they are built by \code{code\textbackslash build.bat} \emph{name}, which maps the built-in functions through the header \code{compat.h}. Table~\ref{tab:programs} lists the programs of this paper and of the supplement.
+
+\begin{table}[ht]
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\caption{Programs and the statements they support. The first group belongs to this paper, the second to the supplement.}\label{tab:programs}
+\begin{tabular}{@{}p{.30\linewidth}p{.66\linewidth}@{}}
+\toprule
+Program & What it computes\\
+\midrule
+\code{weighted.cpp} & the table of Lemma~\ref{lem:table} by chronological enumeration, with the check of the equality cases\\
+\code{weighted\_partitions.py} & the same table by unordered event partitions, $3{,}075{,}601$ marked configurations, with the check of the equality cases (imports \code{star\_partitions.py})\\
+\code{starcheck.py} & the column without loops of the table for the cores 33, 333 and 3333 (maxima 10, 29, 78)\\
+\code{star\_partitions.py} & the same three maxima by unordered event partitions\\
+\code{rounds.py} & the construction of \eqref{eq:rounds} on preference lists, by blocking pairs: stable matchings, intervals and marked matchings for small blocks, and the no-return property for $1\le D,r\le32$ (test only)\\
+\code{test\_intervals.py} & the partition into intervals of Section~\ref{sec:threshold} on all histories through order four (test only; imports \code{check\_representation.py})\\
+\code{test\_families.py} & the passage from families to whole profiles in Section~\ref{sec:threshold} on all $46{,}656$ profiles of order three, and an example of order four (test only)\\
+\code{check\_representation.py} & Propositions~\ref{prop:cost} and~\ref{prop:real} and Lemma~\ref{lem:residual} on small cases: all $46{,}656$ profiles with three men and three women, all $1{,}859$ labeled histories on four men\\
+\code{insertcheck.py} & the count of assignments in the proof of Theorem~\ref{thm:strictdegree} against direct counting, $6{,}052$ comparisons through order four\\
+\code{marginals.py} & the construction of Theorem~\ref{thm:marginal}, counting ideals directly; the trees for all counts $1$ to $512$\\
+\code{test\_marginals.py} & the same construction for $2{,}800$ positive rational vectors\\
+\midrule
+\code{weights.py} & the finite numerical certificate of the supplement's main theorem: (B1), the increment inequalities, (B4) and (B5) ($130{,}385$ tests), the weight sum and $e^{W(\infty)}<2.696$\\
+\code{weights\_second.py} & the same estimates by a second method that bounds $\lambda$ directly\\
+\code{check\_pairs.py} & rational checks for (P), the exceptional logarithm and the weight tail\\
+\code{pair\_boxes.py} & a second proof of the two scalar tests of (P) on $653$ and $14{,}018$ closed boxes\\
+\code{benchmarks.py} & the enclosures of the Irving--Leather rate $\gamma_X$ and of $e^{W(\infty)}$\\
+\code{support\_five.py}, \code{support\_five\_labeled.cpp} & the five-label check ($187{,}833$ and $7{,}011{,}835$ prefixes), made optional by a counting proof\\
+\code{small\_support.py} & local checks of the two-swap argument on all histories with at most four labels, and a seven-label example for (B4)\\
+\code{charge\_trials.py} & tests of the charge allocation on canonical prefixes and $11{,}200$ seeded random histories (tests only)\\
+\code{find\_weights.py} & optional floating-point search for the weights; not a proof step\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{How this work was carried out}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved by hand:} Theorem~\ref{thm:threshold}, with \eqref{eq:interval}, \eqref{eq:rounds} and the passage from families to whole profiles; Theorem~\ref{thm:hierarchy} except the values for $D=3,4$; Propositions~\ref{prop:cost}, \ref{prop:real}, \ref{prop:scalar} and~\ref{prop:arity}, Lemmas~\ref{lem:residual} and~\ref{lem:median}, Theorems~\ref{thm:strictdegree}, \ref{thm:marginal}, \ref{thm:median} and~\ref{thm:active}, Corollaries~\ref{cor:tails}, \ref{cor:steps} and~\ref{cor:weightedstep}, and the sharp examples of Theorem~\ref{thm:star}. \emph{Computer-assisted:} Theorem~\ref{thm:star} and Corollary~\ref{cor:weightedstability}, proved by hand from the finite computation of Lemma~\ref{lem:table}, which was made by two separate programs (\code{weighted.cpp} and \code{weighted\_partitions.py}) with the same table; hence the values $\eta_3=\theta_3=7^{1/4}$ and $\eta_4=\theta_4=10^{1/4}$ in Theorem~\ref{thm:hierarchy}. \emph{Checked by computer on small cases (illustration only):} the reduction and realization of Section~\ref{sec:history}, the count in the proof of Theorem~\ref{thm:strictdegree}, the construction of Theorem~\ref{thm:marginal}, the interval partition and the passage from families to profiles of Section~\ref{sec:threshold}, and the construction of Section~\ref{sec:rounds}. \emph{Taken from the literature:} the existence of stable matchings (Gale and Shapley, 1962), the simply exponential upper bound (Karlin, Oveis Gharan and Weber, 2018), the normalization of exchange histories (Ghorbani and Mnich, 2026; proofs are included), the invariance of $\gamma$ under one missing pair (Atashbar, 2026, Proposition~55), the two-sided values $\eta_2,\eta_3,\eta_4$ and the two-sided equality components (Abdul-Hadi, 2026c, Theorems~1.1 and~2.1), for which Theorem~\ref{thm:star} and Corollary~\ref{cor:weightedstability} give another proof, and, for comparison only, the bound of Abdul-Hadi (2026c) when both sides have degree at most four. The results of the supplement are logically separate from the theorems of this paper.
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the unrestricted rate $\gamma$ is not determined; the leading constant in $\log\Pi_n(D)$ is known only to lie between $1$ and $16\log 2$; the lower and upper estimates of the loss at cap $D$ are far apart; exact rates are known for caps one to four only; the computer-assisted part has not been formalized in a proof assistant.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/stable-partners-growth-stable-matching-counts}; Appendix~\ref{app:programs} lists them, and the file \code{code/README.md} gives the command, the run time and the supported statement of each.\par}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{doubling} Abdul-Hadi, N. (2026a).
+Antichains in rotation histories and the extremal stable marriages of order eight.
+Manuscript dated 14 December 2026.
+\href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/weighted/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit a74b354, problems/irving-leather-power-of-two/weighted/paper.tex}.
+
+\bibitem{delay} Abdul-Hadi, N. (2026b).
+Meeting times and an upper bound for the number of stable matchings.
+Manuscript dated 15 December 2026, first made public at commit 8b5bce7 on 15 December 2026; the bound $M_n<2.614^n$ is Theorem~1.1.
+\href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit a74b354, problems/irving-leather-power-of-two/delay/paper.tex}.
+
+\bibitem{four} Abdul-Hadi, N. (2026c).
+Stable matchings with at most four stable partners per person.
+Manuscript dated 16 December 2026.
+\href{https://github.com/nazeeh111/open-mathematics/blob/eaaa7d5952a5afdfd9853ffaa905bb8b8a5e6abf/problems/irving-leather-power-of-two/degree/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit eaaa7d5, problems/irving-leather-power-of-two/degree/paper.tex}.
+
+\bibitem{branchswaps} Abdul-Hadi, N. (2026d).
+Branching on initial swaps and the number of stable matchings.
+Manuscript dated 17 December 2026, first made public at commit 89ec91c on 17 December 2026; the bound $M_n<2.575^n$ is Theorem~1.1.
+\href{https://github.com/nazeeh111/open-mathematics/blob/89ec91c086c3c29c14ded9ff64ec03ad3c51df9d/problems/irving-leather-power-of-two/branching/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit 89ec91c, problems/irving-leather-power-of-two/branching/paper.tex}.
+
+\bibitem{costpaper} Atashbar, T. (2026).
+The cost of a missing stable pair: 248 stable matchings at order eight, and fewer than $2.586559^n$ in general.
+Version 1.3, 17 December 2026, not yet peer reviewed; see Sections 3, 12 and 13.
+Zenodo, \href{https://doi.org/10.5281/zenodo.25308639}{doi:10.5281/zenodo.25308639} (all versions).
+\url{https://github.com/tatashbar/cost-of-a-missing-stable-pair}.
+
+\bibitem{cai} Cai, L., and Thomas, C. (2019).
+Representing all stable matchings by walking a maximal chain.
+\href{https://arxiv.org/abs/1910.04401}{arXiv:1910.04401}.
+
+\bibitem{cr} Cheng, C. T., and Rosenbaum, W. (2021).
+Stable matchings with restricted preferences: structure and complexity.
+\href{https://arxiv.org/abs/2008.08480v2}{arXiv:2008.08480v2}.
+
+\bibitem{eppstein} Eppstein, D. (2021).
+The graphs of stably matchable pairs.
+In \emph{Graph-Theoretic Concepts in Computer Science (WG 2021)}, Lecture Notes in Computer Science 12911, Springer, 349--360.
+\href{https://doi.org/10.1007/978-3-030-86838-3_27}{doi:10.1007/978-3-030-86838-3\_27}.
+
+\bibitem{gs} Gale, D., and Shapley, L. S. (1962).
+College admissions and the stability of marriage.
+\emph{The American Mathematical Monthly}, 69(1), 9--15.
+\href{https://doi.org/10.1080/00029890.1962.11989827}{doi:10.1080/00029890.1962.11989827}.
+
+\bibitem{gm} Ghorbani, E., and Mnich, M. (2026).
+A $2.81^n$ upper bound on the number of stable matchings.
+\href{https://arxiv.org/abs/2611.06494}{arXiv:2611.06494}.
+
+\bibitem{gi} Gusfield, D., and Irving, R. W. (1989).
+\emph{The Stable Marriage Problem: Structure and Algorithms}.
+MIT Press.
+
+\bibitem{il} Irving, R. W., and Leather, P. (1986).
+The complexity of counting stable marriages.
+\emph{SIAM Journal on Computing}, 15(3), 655--667.
+\href{https://doi.org/10.1137/0215048}{doi:10.1137/0215048}.
+
+\bibitem{karlin} Karlin, A. R., Oveis Gharan, S., and Weber, R. (2018).
+A simply exponential upper bound on the maximum number of stable matchings.
+In \emph{Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2018)}, 920--925.
+\href{https://doi.org/10.1145/3188745.3188848}{doi:10.1145/3188745.3188848}.
+
+\bibitem{kwy} Kawarabayashi, K., Wada, H., and Yoneda, M. (2026).
+A sub-$3^n$ upper bound on the number of stable matchings.
+\href{https://arxiv.org/abs/2611.06604}{arXiv:2611.06604}.
+
+\bibitem{knuth} Knuth, D. E. (1976).
+\emph{Mariages stables et leurs relations avec d'autres probl\`emes combinatoires}.
+Les Presses de l'Universit\'e de Montr\'eal.
+
+\bibitem{pp} Palmer, C., and P\'alv\"olgyi, D. (2021).
+At most $3.55^n$ stable matchings.
+In \emph{2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)}, 217--227.
+\href{https://doi.org/10.1109/FOCS52979.2021.00029}{doi:10.1109/FOCS52979.2021.00029}.
+
+\bibitem{thurber} Thurber, E. G. (2002).
+Concerning the maximum number of stable matchings in the stable marriage problem.
+\emph{Discrete Mathematics}, 248(1--3), 195--219.
+\href{https://doi.org/10.1016/S0012-365X(01)00194-7}{doi:10.1016/S0012-365X(01)00194-7}.
+
+\end{thebibliography}
+\end{document}

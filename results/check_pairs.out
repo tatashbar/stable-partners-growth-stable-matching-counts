@@ -1,0 +1,8 @@
+PASS midpoint and Cauchy constants, coefficient bound 27432/2375 < 16
+PASS boundary vertex and its reflection, second-case margin > 343/36250
+PASS central vertex, two quartic identities and two positive quadratics
+PASS exceptional logarithm, cubic identity and positive quadratic
+PASS B1 through degree 81, including the head-to-tail transition
+PASS .04000418356 < sigma_81 < .04000418357
+PASS .16000609267 < sigma_512 < .16000609268
+PASS tail comparison constants, W(infinity) = 3173263541407/3200000000000 and exp(W(infinity)) < 2.696

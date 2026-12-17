@@ -1,0 +1,1273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Supplement to Stable Partners and the Growth of Stable Matching Counts: A Branching Bound and Its Limits},pdfauthor={Tohid Atashbar}]{hyperref}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=3pt,itemsep=2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\code}[1]{\texttt{#1}}
+\hyphenation{Manu-script arXiv}
+
+\title{Supplement to Stable Partners and the Growth\\ of Stable Matching Counts:\\[6pt] \large A Branching Bound and Its Limits}
+
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 17 December 2026\\[4pt] \small This is work in progress; the latest version is kept at \url{https://github.com/tatashbar/stable-partners-growth-stable-matching-counts} and on Zenodo.}
+\begin{document}
+\maketitle
+\begin{abstract}
+This supplement to \emph{Stable Partners and the Growth of Stable Matching Counts} studies induction on the number of ideals of partner histories. We decide two initial swaps in either order and combine this with information from the reverse history. This gives the bound $M_n<2.695665^n$ on the number of stable matchings of a market with $n$ men and $n$ women and strict complete preferences. This bound is weaker than the known bounds $2.614^n$ and $2.575^n$ of Abdul-Hadi and $2.586559^n$ of \emph{The Cost of a Missing Stable Pair}. It is kept only as an illustration of the method. The configuration of two initial swaps with linked outputs on which it rests was used first by Abdul-Hadi. We then prove two limits of the method. One follows from the numerical conditions of this particular certificate. The other holds for any summable, nonincreasing, nonnegative sequence of degree increments. Under a specified condition on the leaves of a decision tree, even adaptive tests in a sublinear number of original layers at either end cannot certify the Irving--Leather rate.
+\end{abstract}
+
+\noindent\textbf{Keywords:} stable marriage; number of stable matchings; degree potentials; branching; rotation poset; Irving--Leather construction; computer-assisted proof.
+
+\noindent\textbf{JEL codes:} C78, D47.\qquad\textbf{MSC 2020:} 05A16, 06A07, 91B68.
+
+\section{Scope and comparison}
+This supplement to \emph{Stable Partners and the Growth of Stable
+Matching Counts} can be read separately. Here $M_n$ denotes the
+largest number of stable matchings with strict complete preferences
+on $n$ men and $n$ women, and $\gamma=\lim_n M_n^{1/n}$.
+
+The bound in this supplement illustrates an alternative branching argument and is weaker than known bounds. Abdul-Hadi (2026b) gives $2.614^n$ by meeting times, Atashbar (2026, Theorem~2) refines that approach to $2.586559^n$, and Abdul-Hadi (2026d) gives $2.575^n$ by branching on the first omitted swap among up to three initial swaps whose outputs are linked. The inequality (P) below concerns the same configuration of two initial swaps with linked outputs as Abdul-Hadi (2026d, Lemma~2.1), which was posted first; we include our version only because the limits of the method proved below are stated for it. The bound $2.695665^n$ is kept only as an illustration of the method.
+
+We use the degree potential, support identity, classification of
+first groups and tail method of Ghorbani and Mnich (2026).
+The use of both time directions appears in Abdul-Hadi (2026b), and
+joint branching on two interior events under a degree restriction
+appears in Abdul-Hadi (2026c). Each of two disjoint initial swaps produces a pair
+whose next movement depends on the other swap. The two possible
+decision orders give simultaneous inequalities on the costs of
+deleting their futures. The proof uses both inequalities.
+
+Section~\ref{sec:history} recalls the history reduction from the
+main paper so that all induction hypotheses are explicit.
+Section~\ref{sec:bidirectional} gives the certificate.
+Section~\ref{sec:outer} proves the obstruction for arbitrary
+outer-layer trees. The appendices give the polynomial inequalities
+and the entire list of weights.
+
+\section{Partner histories and their ideals}\label{sec:history}
+Let $X$ and $Y$ be the men and women. Each person strictly orders all $n$ potential partners. A matching is a bijection $p:X\to Y$. A pair $(i,j)$ blocks $p$ if $i$ prefers $j$ to $p(i)$ and $j$ prefers $i$ to $p^{-1}(j)$. Stability is the absence of a blocking pair. Write $s(I)$ for the number of stable bijections in a profile $I$, and $b(I)$ for the number of distinct pairs they use. Let $D_v$ count the stable partners of $v$ and put $d_v=D_v-1$.
+
+An \emph{event} exchanges the current partners of a set $B\subseteq X$ by one cyclic permutation, with $|B|\ge2$. Its set of participating men is $B$ and its \emph{cost} is $|B|$. A \emph{history} starts with a matching and executes a finite list of events. Call it \emph{genuine} if no man returns to a partner after leaving her. This property also prevents a woman from returning to an earlier partner. The cost $t$ counts individual changes on the men's side. A genuine history has $t\le n(n-1)$ and at most $n(n-1)/2$ events.
+
+Forget the cycle directions and keep the ordered list of these sets, called the \emph{word}. Even an arbitrary list of subsets of size at least two defines a poset. Order the events of each man chronologically and take the transitive closure. Distinct occurrences of the same set remain distinct events. A downward closed set, or \emph{ideal}, takes an initial segment on each man's chain. A \emph{filter} is its upward closed complement. Write $J(W)$ for the number of ideals of a word $W$.
+
+The next reduction is also Proposition~5 of Atashbar (2026).
+It suffices for upper bounds, since the history need only
+encode the actual stable matchings injectively.
+\begin{proposition}[Reduction with exact cost]\label{prop:cost}
+Every profile $I$ admits a genuine history with word $W$ satisfying
+\[
+                    t(W)=b(I)-n,\qquad s(I)\le J(W).
+\]
+\end{proposition}
+\begin{proof}
+Order stable matchings by coordinatewise order on men's rank numbers, with smaller numbers preferred. This set is nonempty by Gale and Shapley (1962). For two stable matchings, let each man select his better partner. A woman selected by a man must weakly prefer her other assigned partner to him, or they would block the other matching. Each woman can therefore be selected at most once. The choices give a bijection in which women receive the worse of their two partners. The remaining choices give another bijection with the reversed comparison, counting a common edge in both.
+
+A block of the men-better bijection would block the original matching giving the woman her worse partner. The other case follows with sides exchanged. Thus coordinatewise minimum and maximum on men's rank vectors are meet and join, denoted $\wedge$ and $\vee$.
+
+Fix a maximal chain $P_0<\cdots<P_h$ in this finite lattice. It includes the least and greatest elements. For a step $A<B$, decompose the change of partners into disjoint nontrivial permutation cycles on men. Record each cycle as an event, in any order within the step. Every changing man strictly worsens, so the history is genuine. Intermediate matchings inside a step need not be stable.
+
+For any stable matching $Z$, the projection $A\vee(B\wedge Z)$ lies between the two endpoints of the step. Since the chain is maximal, the projection equals $A$ or $B$. If it equals $B$, every changing man ranks his partner in $Z$ weakly worse than his partner in $B$. Select all events of the step. If it equals $A$, every changing man ranks his partner in $Z$ weakly better than his partner in $A$. Select none. These alternatives follow by restricting each rank coordinate to the interval between its endpoints.
+
+For each man the selection is an initial segment. His partner in $Z$ cannot have a rank strictly between successive distinct partners on the chain. The chain endpoints also bound his rank. Hence the selected ideal determines $Z$, including constant coordinates. All stable partners occur on the chain, and all partners encountered are stable partners. Thus each person $v$ of either sex makes $d_v$ changes. Summing gives $t=b(I)-n$.
+\end{proof}
+
+
+\subsection{Recovering preferences from a history}\label{sec:realize}
+The converse construction is useful for checking sharpness. We include the argument to make explicit why no extra stable matchings arise in the constructions. This is the normalization of Ghorbani and Mnich (2026, Lemmas 2.4 and 3.2, Proposition 3.5) in chronological form; it is also Proposition~6 of Atashbar (2026).
+
+\begin{proposition}[Realization]\label{prop:real}
+Given a genuine history, let each man list his encountered partners in chronological order and each woman list hers in reverse chronological order. Append all unencountered partners in arbitrary strict order. Then the stable pairs are exactly the encountered pairs and the stable matchings correspond bijectively to the ideals of the word.
+\end{proposition}
+\begin{proof}
+Two incomparable events have disjoint sets of participating men. Swapping adjacent incomparable events preserves all personal histories, since the events also use disjoint sets of current partners. Any linear extension can be reached by such swaps, by moving its first event to the front and repeating. In particular every ideal can be made a prefix.
+
+At the cut after this prefix, an unencountered pair cannot block. For an encountered pair no longer together, either the meeting is past for both, so the woman prefers her present partner, or it is future for both, so the man prefers his. The cut matching is stable. Distinct ideals differ on some man's initial segment, giving distinct partners by the no-return property. Every encountered edge occurs at a cut of the original order.
+
+Conversely write $p_r$ for the matching after event $r$, starting at $p_0$. Each woman ranks her terminal partner first. A man matched to an unencountered woman would block with his terminal partner. Thus in any stable matching $Z$ each chosen edge has a unique first appearance time, with time zero for initial edges.
+
+Let $F_r$ and $G_r$ be the men and women whose edges in $Z$ first appear after time $r$. If $i\in F_r$, he prefers $p_r(i)$ to $Z(i)$. Stability requires $p_r(i)$ to prefer her chosen partner to $i$, so she too chooses a future edge. Equal cardinalities give $p_r(F_r)=G_r$. Adding back the edges first appearing at time $r$, which are in $p_r$, gives
+\[
+               p_r(F_{r-1})=G_{r-1}=p_{r-1}(F_{r-1}).
+\]
+The permutation $p_{r-1}^{-1}p_r$ has a single nontrivial cycle and preserves $F_{r-1}$. Hence either all or none of the changing men belong to $F_{r-1}$. Select the event in the former case. For each man this selects exactly the changes through the arrival of his chosen partner. These choices form an ideal giving $Z$.
+\end{proof}
+
+In particular, maximization can be carried out at a fixed number of stable pairs by maximizing $J(W)$ over genuine histories of cost $b-n$, whenever this class is nonempty. This equality allows both upper bounds and constructions to be studied directly through histories.
+
+
+\subsection{Intervals and disjoint unions}
+Consecutive events involving a particular woman share the man
+who holds her between them. By symmetry the order generated by
+the women's chains is the same as the one generated by the men's.
+In particular reversing time and inverting the cycles reverses
+the partial order.
+
+\begin{lemma}\label{lem:residual}
+If $A$ is an ideal and $B$ a disjoint filter, imposing all events
+of $A$ and excluding all events of $B$ leaves exactly the ideal
+problem on the induced order outside $A\cup B$. This order is the
+word of a genuine history on the original people.
+\end{lemma}
+\begin{proof}
+Take a linear extension with $A$ first and $B$ last. The middle
+interval retains its original participants and their personal
+orders by commutation. Any path of dependencies between events
+in the interval lies entirely inside it, because the interval is
+order-convex. Removing $A$ from a feasible ideal and adding $A$
+back are inverse maps.
+\end{proof}
+
+Placing two histories on disjoint sets multiplies their numbers
+of ideals without increasing the maximum degree. Equivalently,
+one can join markets by ranking all local partners first.
+An outside match would force an opposite outside match, whose two
+local endpoints would block. Thus the unrestricted maxima and
+each sequence of capped maxima are supermultiplicative. Their
+logarithms divided by $n$ converge to their suprema by Fekete's
+lemma, and are bounded above by the exponential estimate of
+Karlin, Oveis Gharan and Weber (2018). In particular $M_n\le\gamma^n$.
+
+\section{A bidirectional bound by two-swap branching}\label{sec:bidirectional}
+
+We use a degree potential to bound the number of ideals.
+The proof works by induction from the empty order.
+A single-event branch separates ideals containing the chosen
+event from those omitting it. In the first class its principal
+ideal is fixed as included, and in the second its principal filter
+is fixed as excluded. Each class is in bijection with the ideals
+after the corresponding deletion. We shall also split the first
+class on a second event.
+
+The argument uses the support identity of Ghorbani and Mnich (2026, Sections 4--5)
+but allows a branch on two initial swaps in either order.
+We also use both time directions, as in Abdul-Hadi (2026b) and Atashbar (2026). A new participant trading with someone
+who has many more movements left is entitled to a payment
+from the reverse direction.
+
+\begin{theorem}[proved by hand, finite numerical checks by computer]\label{thm:bidirectional}
+For every $n\ge1$,
+\[
+ M_n\le\exp\left(n\cdot\frac{3173263541407}{3200000000000}\right)<2.695665^n.
+\]
+More precisely $s(I)\le\exp(\frac12\sum_v W(d_v))$ where $d_v$
+is the number of stable partners of $v$ minus one, and $W$ uses the weights
+defined below. The maximum is over strict complete preferences
+with $n$ people on each side.
+\end{theorem}
+
+\paragraph{Weights.}
+Use the positive nonincreasing sequence $h_d$ in
+\texttt{weights.py}, with the first 80 entries printed in Appendix~\ref{sec:coeff}
+and $h_d=C/(d(d-1))$ after that. Write
+\[
+ a=h_1,\ b=h_2,\ c=h_3,\quad
+ W(d)=\sum_{j\le d}h_j,\quad
+ L_d=\sum_{j\le d}(j+1)h_j,\quad
+ T_d=L_d+\sum_{j\le d}\delta_j.
+\]
+Here $\delta_4=.061$, $\delta_j=(h_{j-1}-\delta_{j-1})/2$
+for $5\le j\le79$ and the other $\delta_j$ are zero.
+Set $\lambda(t)=-\log(1-e^{-t})$,
+$\sigma_d=T_d-\lambda(2h_d)$, $D_0=.146$.
+We will verify
+\[
+ \begin{gathered}.34657\le a\le.34658,\quad .147\le b\le.149,\quad c\ge.093,\quad
+ 2a\geq \ln 2,\\ \sigma_1\ge0,\quad
+ \sigma_d+b\ge-\min(D_0,.154-.52h_d)\quad(d\ge2).
+ \end{gathered}\tag{B1}
+\]
+
+Take a genuine history with event order $P$. We prove
+$J(P)\le e^F$ for every such history. Theorem~\ref{thm:bidirectional}
+then follows from Proposition~\ref{prop:cost} and the sum of the
+weights. The empty history satisfies the claim with equality.
+For each of its two directions separately, call the starting
+pairs labels. Reversal uses inverse cycles and reverses
+the event order, preserving the count of ideals. Let
+$F=\frac12\sum_v W(d_v)$ where $d_v$ is the number of
+movements of person $v$. Write $p_B,q_B$ for the losses
+in $F$ from deleting the principal ideal or filter of $B$.
+The total loss over successive deletions depends only on the remaining order with its participant labels. All residual orders used below
+are genuine by commuting the deleted events to the ends.
+If $J(P)>e^F$ for a smallest counterexample by event count,
+every partition by one decision or two successive decisions
+must have sum of exponentials of negative losses greater
+than one. Thus $q_B<\lambda(p_B)$ in either direction.
+
+An \emph{occurrence} is a movement of one person at one event.
+Its rank is the index of this change on that person's chain,
+starting at one in the direction under consideration. Label
+$i$ consists of man $i$ and his starting partner, called woman
+$i$ in that direction. Its two members move first together.
+We sum only over active labels, those that move at least once.
+
+In each direction define $b_i$ as the first event of
+active label $i$ and take the support of an event $E$ to be
+$\{i:b_i\le E\}$. Write $s$ for its size. An occurrence of
+rank $j$ at $E$ has $s\ge j+1$, counting partners already met.
+The support identity is
+\[
+ \sum_i q_{b_i}=\frac12\sum_v L_{d_v}
+ +\frac12\sum_{\text{occurrences}}(s-j-1)h_j .
+ \tag{B2}
+\]
+A principal filter removes a suffix on every personal chain.
+Thus the increment $h_j$ disappears exactly for the labels
+in the support of this movement. Each partner through that movement
+has a label in this support. In fact the person's starting label
+is present and the first move of each subsequent partner precedes
+or equals this movement on that partner's chain. In a smallest counterexample the total cost
+$\sum_i\lambda(p_{b_i})$ exceeds the left side. We will bound
+this excess using the extra constraints imposed by branching on
+two independent initial swaps. The calculation combines both
+directions and ends in a strict contradiction.
+
+\subsection{A charge for two initial swaps}\label{sec:pair12}
+In this subsection suppose all single and ordered two-event
+branches fail. Write $z_B=\lambda(p_B)-q_B>0$. For a swap $B$
+that introduces two fresh labels, the two partnerships just
+created are called its two outputs. Use the weights $h_d$ of
+the \emph{degrees} of the two people in each output. Write $x,r$
+for the two output means. Thus $p_B=x+r$. Set
+\[
+ J(x,r)=\lambda(2x)+\lambda(2r)-2\lambda(x+r),\qquad
+ f(x)=.154-.52x .
+\]
+Take another such swap $C$, with output means $y,t$.
+Suppose both people of the first output of $B$ have their
+second movement in the filter of $C$, and vice versa for
+the first output of $C$. Then
+\[
+ z_B+z_C+\tfrac14[J(x,r)+J(y,t)]\ge f(x)+f(y).       \tag{P}
+\]
+Here $x,y\le b\le.149$ and $r,t\le a$.
+
+To prove this write $p=x+r,\ q=y+t$, $X=e^{-p},Y=e^{-q}$,
+$S=e^{-a-r},T=e^{-a-t}$ and $U=e^{-q_B},V=e^{-q_C}$.
+For the order $B,C$ the branch rejecting $B$ costs $q_B$.
+The branch accepting $B$ and rejecting $C$ costs at least
+$q_C+a+r$ since after removing the filter of $C$ the designated
+output of $B$ has degrees one and its other output retains at least
+its original last increments. Accepting both costs
+$p+q$. Reversing the order too gives
+\[
+ U+SV\ge1-XY,\quad V+TU\ge1-XY,\qquad U\ge1-X,\ V\ge1-Y.
+\]
+The four inequalities are strict in a smallest counterexample.
+The logarithm of $UV/((1-X)(1-Y))$ is exactly $z_B+z_C$.
+The continuous estimate proved in Appendix~\ref{sec:algebra}
+now gives (P). Since $U,V$ can be simultaneously decreased
+slightly under strict inequalities, (P) is then strict as well.
+The subdivision program \texttt{pair\_boxes.py} supplies a
+second proof of the two scalar tests. It uses rational Taylor
+bounds on 653 and 14,018 closed boxes, respectively.
+
+\subsection{Accounting for first and second movements}
+All amounts per person are summed over the two sexes and
+divided by two. Thus a pair of people each contributing one
+unit supplies one unit. At a first event introducing $k$
+fresh labels we must pay $k\lambda(p_B)$.
+A swap introducing both its labels is called initial.
+Every other first event is noninitial.
+An event of support three introducing one label is called
+exceptional.
+
+\paragraph{Transfers between directions.}
+When a single label enters at support three or four, each new
+person of degree $l$ is now paired with an old person of
+degree $d$ and rank $j$, $2\le j\le s-1$. If $l=1$ then $d=j$
+since the new partnership is terminal. Put $m=2$ at support
+three and $m=3$ at support four. The support size $s'$ of
+this same event backwards is at least $d+2-j\ge d+2-m$.
+In the reverse accounting the new person's occurrence is
+of rank $l$. Transfer from that occurrence to the new
+person's forward first appearance the amount
+\[
+ R_m(l,d)=(d-m-\max(3,l))_+h_l
+\]
+with the following adjustment. For $l=1$ use zero. If $l\ge4$
+and the displayed amount is positive, subtract
+\[
+ \left(2\max_{r\ge d+1-m}\delta_r-(h_l-\delta_l)\right)_+.
+ \tag{B3}
+\]
+Here $x_+=\max(x,0)$. A given reverse occurrence funds at most
+one such transfer because it belongs to a single first
+appearance in the forward direction. The lower bounds on its
+remaining surplus are checked below. No transfer uses support
+below six.
+
+\paragraph{Assets assigned to people.}
+Fund the $\delta$ increments as described below, so the basic
+amount is $T_d$ for each active person.
+For the four people of an initial swap assign
+$\lambda(2h_d)$ each to that swap. The remaining $\sigma_d$
+is assigned to their second movement if present. A person
+who stops after the swap has $\sigma_1\ge0$.
+Every noninitial person contributes the whole $T_l$ at
+their first event. Except for groups introducing three or
+more labels, this person also contributes $b_l=b\,{\bf1}_{l\ge2}$
+there, taken from the second occurrence.
+Indeed for a noninitial group of one or two new labels a second
+occurrence has support at least four. The only case
+requiring inspection is the initial swap followed by an
+exceptional swap on three labels. No further movement
+confined to the triple is then possible. Each parent of the
+exceptional swap has exhausted all three partners and the two
+residual participants on each side cannot exchange without
+a return. For a group introducing three labels by an initial
+three-cycle a second three-cycle is possible, which is why
+we make no such reservation there.
+\paragraph{Ordinary first events.}
+For $k\ge2$, the cost is at most the sum over new people of
+$\lambda(kh_l)$, with our factor $1/2$, by convexity. More explicitly,
+$p_B\ge\tfrac12\sum_{\rm new}h_l$ and there are $2k$ new people,
+so $k\lambda(p_B)\le\tfrac12\sum_{\rm new}\lambda(kh_l)$.
+All per-person charges below are summed in this way. They bound
+the event cost after averaging.
+For $k\ge3$ the available $T_l+(s-2)a$ already suffices,
+since $\lambda(2h_l)-\lambda(3h_l)>.15$ and
+$\sigma_l\ge-b-D_0$. The difference bound follows by writing
+$X=e^{-h_l}\ge2/3$ and taking $\log(1+X^2/(1+X))$.
+For $k=2$ and noninitial, $s\ge4$ since an old pair brings
+at least two labels. Thus $T_l+b_l+(s-2)a$ leaves at least
+$2a-D_0$ per person. If $s=4$ set aside $2D_0$ per event,
+enough to pay both outputs of an initial swap later.
+For a single fresh label at support $s\ge5$ charge
+each new person $\lambda(h_l)\le\lambda(2h_l)+2a$ in the average,
+leaving at least $(s-4)a-D_0$ per person.
+In all these cases of first support $s\ge5$ at least $.198$
+per new person is left.
+
+For a single fresh label at support four, the old person
+paired with each new one has already moved at least once.
+All these earlier movements are in the principal ideal.
+Write $(l_v,d'_v)$ for the degrees of new person $v$ and that
+person's new partner. The two old partners are distinct. Set
+$t_v=h_{l_v}+h_{d'_v-1}+h_{d'_v}$. Monotonicity of the weights
+and convexity of $\lambda$ give
+\[
+ p_B\ge \tfrac12\sum_{v\ {\rm new}}t_v,\qquad
+ \lambda(p_B)\le \tfrac12\sum_{v\ {\rm new}}\lambda(t_v).
+\]
+An individual summand can be smaller than the true event cost.
+For each term in this average use
+\[
+ 2a+T_l+b_l+R_3(l,d)\ge
+ D_0+\lambda(h_l+h_{d-1}+h_d).                       \tag{B4}
+\]
+This leaves $D_0$ for one output of an initial swap.
+
+\paragraph{An exceptional swap.}
+An exceptional first appearance is necessarily a swap
+with an output of an initial swap $B$. Indeed on the two
+old labels the sole prior movement must have been their swap.
+A three-cycle with the fresh pair would give one old man a
+partner already met.
+Both people of this output have rank two.
+For each new person of degree $l$ and their new partner
+of degree $d$, use
+\[
+ a+T_l+b_l+R_2(l,d)+\sigma_d
+ \ge \lambda(h_l+h_{d-1}+1.68h_d).                 \tag{B5}
+\]
+Thus the signed balance of each parent at this second
+occurrence has been included.
+To justify the coefficient $1.68$, let $u=h_d$ and let $w$
+denote either of the two weights on the other output of
+$B$. The true cost is bounded by averaging
+$\lambda(h_l+h_{d-1}+u+w)$ over these choices and the new
+people, since $B$ is in the principal ideal.
+The extra cost over (B5) is zero or negative when
+$w\ge.68u$ and otherwise at most
+\[
+ \log\frac{2.68u}{2u+w}\le .75 J(u,w).
+\]
+The first bound uses $|\lambda'(x)|\le1/x$ and the second
+follows from the midpoint bound in Appendix~\ref{sec:algebra} and
+$\log(2.68/(2+t))\le .7125((1-t)/(1+t))^2$
+for $0\le t\le.68$.
+
+For clarity, the Jensen saving at $B$ is
+\[
+ G_B=\tfrac12\sum_{i=1}^4\lambda(2u_i)-2\lambda(p_B),
+ \qquad p_B=\tfrac12\sum_{i=1}^4u_i,
+\]
+where $u_i$ are its four weights.
+It dominates $J(x,r)$ of its output means, and also the
+average of $J(u,w)$ over the four cross-output choices
+by convexity. In detail, averaging $J(u,w)$ over one
+person from each output gives the same positive terms as $G_B$,
+and subtracts $2\mathbb E\lambda(u+w)\ge2\lambda(p_B)$.
+For the two output means, convexity bounds the positive terms
+from below instead. Even with two exceptional swaps, for each
+choice at most one direction has positive extra cost.
+We have therefore used at most $.75G_B$ if either output
+is exceptional, and zero otherwise.
+
+
+\paragraph{The remaining second movements of initial people.}
+If the second support has size at least five,
+$(s-3)b+\sigma_d\ge0$ directly. A second support of three
+is exceptional. It remains to consider supports $K$ of
+size four. Both people of an intact output have this same
+second movement and need at most $D_0$ per output beyond
+the available $b$ per person. If $K$ includes a first
+group of size two at support four, use its reserve for
+up to two outputs. If $K$ contains a first singleton at
+support four, the other two labels beyond the initial
+swap consist of that singleton and one exceptional label.
+The latter has already consumed one output, so the
+singleton reserve covers the other. Indeed the first
+singleton's strict past cannot involve its own label, and
+the three old labels include the whole initial swap.
+If both other labels are exceptional, both outputs have
+already been consumed. All these reserves belong to a
+unique $K$.
+
+In the remaining case $K$ consists of two initial swaps
+$B,C$. Restrict to the ideal of events with support
+contained in $K$. After the two initial swaps every person
+has already met both partners inside their two-label group.
+Consequently anyone moving again in the ideal must cross
+to the other group and can never become internally matched
+again. The numbers of men from the two groups now matched
+outside their group are equal. Hence the numbers of
+outputs of $B,C$ moved a second time within the ideal are
+equal too. Pair these outputs bijectively. Each such second
+movement has support $K$, hence belongs to both filters.
+
+For each paired choice use (P). By (B1) the extra needed
+after the $b$ payments is at most $f(x)+f(y)$ by affinity,
+where $x,y$ are the two output means. At most two links
+can involve a swap. Thus we use at most $2z_B$ from the
+two first labels at $B$, and at most $.5G_B$ of its Jensen
+saving. When an exceptional output is present at most one
+link remains, so the combined uses are at most
+$.75G_B+.25G_B=G_B$. This completes the first and second
+movement accounts apart from the transfers and increments.
+
+\subsection{Paying for occurrences that exhaust a label set}
+\label{sec:charging}
+For clarity, the support used in this section is the set of
+starting labels in an event's past, including the event itself.
+One can compute it by keeping a set on each man's wire.
+Start with the singleton of his own label. At every event,
+replace the sets on its wires by their union. Indeed the
+immediate incoming chains give all earlier causes, and each
+previously unused wire contributes its own new label.
+A woman moves along a chain too, since consecutive events
+of hers share the man who held her between them. Thus the
+same rule works with the sexes exchanged.
+
+Fix a set $K$ of $r+1$ labels, $r\ge4$. Events whose supports
+are contained in $K$ form an ideal, as support is monotone
+along the order. Commute this ideal to the front and restrict
+to these labels. This preserves every rank, support and first
+appearance used in the ideal. Indeed no event of this prefix
+can involve a person with label outside $K$, and all earlier
+movements of each participant belong to the prefix. Within
+it we can similarly put the events of support strictly
+contained in $K$ first. Call these the proper events and the
+others the full events. An occurrence at a full event is
+\emph{tight} if it has rank $r$, and \emph{slack} otherwise.
+
+\begin{lemma}\label{lem:charging}
+One can assign every tight occurrence to a slack occurrence
+at a full event. No rank-two occurrence of an initial
+participant receives an assignment. Each other slack
+occurrence receives at most one, except that rank two
+of a noninitial participant can receive two.
+\end{lemma}
+\begin{proof}
+If the previous occurrence of the tight participant was full,
+assign to it. This uses only rank $r-1$.
+
+In the remaining case take the tight participant to be man $i$,
+by symmetry, and let his new partner be woman $j$. Before this
+event he had met all women in $K$ except $j$, so his previous
+event has support exactly $S=K\setminus\{j\}$. No other
+label in $K$ can first appear together with $j$, since all
+labels in $S$ have first events in the ideal supported in $S$.
+In particular woman $j$ is noninitial.
+
+If woman $j$ made at most $r-3$ changes at proper events,
+assign to her first full occurrence. This has rank at most
+$r-2$. Otherwise let $E$ be her $(r-2)$nd proper change
+and choose $k\in K$ outside its support. Then $k\in S$.
+Consider the cut after just the ideal of events supported in
+$S$, placing the ideal first. At this cut the $r-2$ distinct
+men whom woman $j$ acquired at her first $r-2$ changes
+all have wire sets omitting $k$. In fact these men are in $S$
+by no return, and every movement of each in this ideal
+precedes his meeting with woman $j$. Any movement at or
+after this meeting on his chain would have $j$ in its support.
+The meetings themselves are at or before $E$ on her chain.
+
+Thus at most two of the $r$ wires in $S$ carry $k$ at the cut.
+At least two do, since $k$ entered the ideal at its first event
+and wire sets only grow. That first event was therefore a swap,
+and neither wire can have moved again in the ideal.
+Involving a third wire would propagate $k$, and immediately
+exchanging the same two partners again would be a return.
+Man $i$ carries all of $S$, so his $(r-1)$st change was
+precisely this swap. He was the old participant, since
+$r-1>1$. His partner from the swap until the tight event
+was therefore the fresh woman $k$. Her first event was of
+support $S$, so she is noninitial. Assign to her second
+occurrence, at the tight event.
+
+The last two rules use only ranks through $r-2$. A person
+can receive at most one assignment as a new partner because
+the tight participant has exhausted $K$, making their
+partnership terminal within this ideal. A person can likewise
+receive at most one as an old partner, at their unique
+second occurrence. Only this last rule can add a second
+assignment to the same occurrence, as claimed.
+\end{proof}
+
+For $r=4$ no outgoing transfer is due at a full event.
+Rank one has at least $.198$ left, and rank two of a
+noninitial participant has at least $2b-b=b\ge.147$.
+An initial participant at rank two needs no extra payment
+since $2b+\sigma_d\ge b-D_0>0$. Rank three has at least
+$c\ge.093$. These amounts cover $\delta_4=.061$ for
+each assignment of Lemma~\ref{lem:charging}, even when
+a noninitial occurrence of rank two receives two.
+
+\subsection{Funding transfers and increments}
+The remaining arguments concern each direction separately.
+The transfer from the reverse calculation, understood now as
+an outgoing payment in the current direction, is made only
+from an occurrence of rank $l$ with support $s\ge d+2-m$,
+where $d,m$ are the data of the first appearance in the
+opposite direction. Thus if $l=2,3$ the payment is at most
+$(s-5)_+h_l$ and if $l\ge4$ at most $(s-l-2)_+h_l$.
+Here the notation $x_+$ applies to the entire factor in
+parentheses. These payments are positive only for $s\ge6$.
+No occurrence pays twice.
+
+Call an occurrence of rank $r=s-1$ tight for its support.
+If $r\ge4$ and it is not tight, it can pay its own $\delta_r$
+directly, since $\delta_r<h_r$ and at least $h_r$ of its
+surplus remains after transfers.
+For a support of size five the funding of tight
+occurrences was shown in Section~\ref{sec:charging}.
+For $s=r+1\ge6$, Lemma~\ref{lem:charging} implies
+\[
+ \#\{\text{tight occurrences on }K\}
+ \le 2\#\{\text{slack occurrences on }K\}.                 \tag{B6}
+\]
+We need $2\delta_r$ from each slack occurrence, only through
+$r=79$. The following checks include all earlier reservations.
+\begin{itemize}
+\item At rank one at least $.198$ remains.
+At rank two of a noninitial person at least $b$
+remains. An initial person at rank two without a transfer
+has at least $2b-D_0$. With a positive outgoing transfer
+that person has degree two, since this is their first
+movement in the other direction. The remainder is at
+least $2b+\sigma_2\ge b-.154+.52b$.
+Rank three retains at least $c$.
+\item At a rank $4\le l<r$ without a transfer at least
+$(r-l)h_l-\delta_l$ remains, verified to cover
+$2\delta_r$. With a positive transfer at least
+$h_l-\delta_l$ plus the adjustment (B3) remains.
+This covers $2\delta_r$ because $r=s-1\ge d+1-m$.
+\end{itemize}
+Different support sets spend from disjoint occurrences.
+Thus all accounts hold simultaneously in both directions.
+To spell out the last inequality, put
+$C_*=\sum_{\rm dir}\sum_i\lambda(p_{b_i})$ and
+$Q_*=\sum_{\rm dir}\sum_i q_{b_i}$. Let $Z$ be the sum of
+$z_B+z_C$ over all paired outputs in both directions.
+The first-event charges and (P), funded from (B2) including
+the transfers, give
+\[
+ C_*\le Q_*+Z,\qquad
+ Z\le\sum_{\rm dir}\sum_i z_{b_i}=C_*-Q_* .
+\]
+The latter inequality uses at most two paired outputs per initial
+swap and hence at most its two label terms. But every $z$ is strictly positive,
+and any use of (P) is strict in a smallest counterexample.
+Indeed the four inequalities for $U,V$ are then strict,
+so we can slightly decrease both before applying the
+minimum calculation. A nonempty history therefore gives
+a contradiction whether or not any links occur. This
+establishes the induction subject to the numerical checks.
+
+\subsection{Finite numerical certificate}
+The program \texttt{weights.py} verifies (B1),
+the increment inequalities and the two exceptional-swap
+estimates, including the logarithm bound on $[0,.68]$
+by $680$ equal subintervals with the two sides evaluated
+at their respective larger and smaller values. The last check is
+redundant by Appendix~\ref{sec:algebra}.
+
+To check $\sum_i\lambda(t_i)<y$ use the equivalent condition
+$e^y\prod_i(1-e^{-t_i})>1$. Each positive exponential can be
+replaced by a lower bound, evaluated through Taylor degree 80
+with downward integer rounding at scale $10^{26}$. For the
+upper bound on the base the program uses degree 30 and a
+geometric bound on the remaining terms.
+
+Following the tail argument of Ghorbani and Mnich (2026, Section~9),
+$C\ge2+4/(80\cdot83)$ gives for $d\ge81$
+\[
+ \log(h_d/h_{d+1})<2/(d-1)\le C(d+2)/(d(d+1))
+                     =T_{d+1}-T_d .
+\]
+Since $|\lambda'(t)|\le 1/t$, this proves that $\sigma_d$
+increases for $d\ge81$. The checks give
+$\sigma_{81}\ge.04$ and $\sigma_{512}\ge.16$.
+
+For (B4) and (B5) it suffices to check $l\le d$.
+Indeed if $l>d$, the argument of $\lambda$ on the
+right is at least $3h_l$ and its saving over
+$\lambda(2h_l)$ exceeds $.15$. Then (B1) suffices since
+$a+.15-b-2D_0>0$. If $l=1$ we need only $d\le m$.
+For (B4) and $l\ge81$ use
+$\lambda(h_l)\le\lambda(2h_l)+\log2$ and
+$\sigma_l+b>D_0$. For (B5) and $l\ge81,\ d\ge512$
+the same comparison applies because
+$.04+.16+a+b>\log2$. At $d\ge512$ and $l\le80$ use
+the transfer for $d=512$, the lower bound $\sigma_{512}$
+when needed, and omit all old-person weights from the
+argument of $\lambda$. The transfer is nondecreasing in $d$ since
+the maximum of the remaining $\delta$ values decreases weakly,
+and the check at the first positive unadjusted transfer guarantees
+nonnegativity. For $l\ge79$ the adjustment vanishes. These checks leave only finite
+ranges, with $130{,}385$ tests for (B5) including the
+tail comparisons. Finally the exact weight sum is
+\[
+ W(\infty)=\sum_{d=1}^{80}h_d+C/80
+ =3173263541407/3200000000000.
+\]
+The Taylor upper bound verifies $e^{W(\infty)}<2.696$.
+
+
+A second program, \texttt{weights\_second.py}, bounds $\lambda$
+itself. It uses an even alternating Taylor truncation for
+$e^{-x}$ on $0<x\le1$, followed by dyadic normalization and the
+series for $\log v=2\operatorname{arctanh}((v-1)/(v+1))$ on
+$1\le v\le2$. The two methods certify the same weight sum.
+The second calculation also encloses the base in
+$(2.69566481001101,2.69566481001102)$.
+The optional numerical search for these weights is not a proof step.
+
+\paragraph{A limit of retuning the weights.}
+Retuning the increments while retaining (B1) has a quantitative
+limitation. Suppose $0\le\delta_j\le h_j$ and
+$\delta_1=\delta_2=\delta_3=0$. Then (B1) alone implies
+\[
+ W(\infty)\ge
+ \frac{7a+5(b+c)+.854+2+2\log 3}{9}>.96413.
+\]
+Thus the exponential base in this certificate exceeds $2.6225$
+even if the other requirements on the weights are relaxed.
+
+Indeed we may assume $\sum_j h_j<\infty$. For $d\ge4$ put
+$x_d=2/((d+2)(d+3))$ and $\beta_d=x_d/3$. Use the tangent
+to $-\log(2h_d)$ at $h_d=x_d$ to obtain
+\[
+ 2a+4b+4c+\sum_{j=4}^d(j+2)h_j+.146
+ \ge T_d+b+.146\ge\lambda(2h_d)
+ \ge-\log(2h_d)\ge1-\log(2x_d)-h_d/x_d.
+\]
+Multiply by $\beta_d$ and sum. As
+$\sum_{d\ge j}\beta_d=2/(3(j+2))$, the coefficient of
+each $h_j$ for $j\ge4$ after moving the last term to the
+left is $2/3+1/3=1$. The logarithmic contribution satisfies
+\[
+ \sum_{d\ge4}\beta_d\log\frac{(d+2)(d+3)}4
+ \ge \frac23\int_0^{1/6}-2\log(2u)\,du
+ =\frac{2+2\log 3}9.
+\]
+Indeed the graph of $-2\log(2u)$ lies below its chord on
+each interval $[1/(d+3),1/(d+2)]$. The stated estimate follows
+using $a\ge.34657$, $b\ge.147$ and $c\ge.093$.
+
+Even dropping the numerical restrictions on $a,b,c$ except for
+$2a\ge \log 2$, and retaining only
+$T_d+b+.146\ge\lambda(2h_d)$ for $d\ge2$, forces the
+base above $2.5917$. Indeed the same logarithmic tangents
+at $1/8$ and $1/12$ for $d=2,3$ give
+\[
+ 2a+12b\ge.854+\log 4,\qquad
+ 2a+4b+16c\ge.854+\log 6.
+\]
+Adding gives $16(b+c)\ge 1.708+\log 24-4a$. Substitution
+in the previous estimate yields
+\[
+ W(\infty)\ge
+ \frac{\tfrac{23}{8}\log2+\tfrac5{16}(1.708+\log24)
+       +2.854+2\log 3}9>.95232.
+\]
+
+\section{Limits of branching on the original outer layers}
+\label{sec:outer}
+The following obstruction concerns a wider family of weights than
+(B1). It uses only a universal potential estimate, nonincreasing
+nonnegative increments, and the indicated decision rule.
+For the obstruction, $I_m$ denotes the number of ideals of the
+Irving--Leather XOR history on $m=2^j$ men. Number the wires
+from zero. Begin at the identity, and at layer $t=1,\ldots,m-1$
+exchange every pair whose indices differ by bitwise XOR with
+$2^{1+\nu_2(t)}-1$, where $\nu_2(t)$ is the exponent of two in $t$.
+This is the mask $(t-1)\mathbin{\mathrm{xor}}t$. Thus the partner
+on wire $i$ after layer $t$ is $i\mathbin{\mathrm{xor}}t$,
+establishing the no-return condition. Let $\gamma_X$ be the limit
+of $I_m^{1/m}$ along the powers of two.
+\subsection{The reference rate}
+For clarity we recall the dyadic recurrence (Irving and Leather, 1986; Thurber, 2002).
+Let $f_m(T)$ count order-$m$ XOR ideals containing every event
+on the wires in $T$. At order $2m$ the two leading halves of
+size $m$ are followed by $m$ swaps between the halves and two
+trailing copies of the same word. Use the crossing swaps to
+identify the indices in the two halves. The XOR swap masks are
+palindromic and this identification preserves them. Conditioning
+on the chosen set $T$ of crossing swaps therefore gives
+\[
+ I_{2m}=\sum_T f_m(T)^2f_m(T^c)^2 .
+\]
+For $m\ge2$ and $T\ne\varnothing$, $f_m(T)$ is the product of
+the two trailing half counts with the corresponding restrictions
+of $T$. Indeed, an output in one half forces every input of that
+half when read backwards, hence all crossing swaps of the size-$m$
+word. The trace can use or skip each successive XOR mask and the
+masks include the binary basis $1,3,7,\ldots,m/2-1$ on that half.
+The assertion at $m=2$ is immediate. Using the product also at
+$\varnothing$ would give a separated sum $I_m^2$. Correcting at
+both extremes gives
+\[
+ I_1=1,\quad I_2=2,\qquad I_{2m}=3I_m^2-2I_{m/2}^4\quad(m\ge2).
+\]
+Thus $r_m=I_m/I_{m/2}^2$ lies in $[2,3]$ with
+$r_{2m}=3-2/r_m^2$. Unwinding gives
+$\gamma_X=\prod_{j\ge1}r_{2^j}^{2^{-j}}$.
+Truncating the nested square roots after 40 terms, and bounding
+the remaining inner radical between 2 and 3, gives
+\[
+ 2.280142072<\gamma_X<2.280142073,\qquad
+ 2.695664810<\exp(W(\infty))<2.695664811 .
+\]
+The program \texttt{benchmarks.py} uses directed integer rounding
+for the radicals and rational Taylor bounds for the exponential.
+
+\subsection{Why arbitrary branching on the outer swaps cannot give the conjectured base}
+\label{sec:outerbarrier}
+
+One could branch on many initial swaps, or mix both directions
+within a single decision tree. Even testing every outer swap
+at once leaves an obstruction for potentials of the present form.
+
+\begin{proposition}\label{prop:outerbarrier}
+Suppose $h_j\ge0$ are nonincreasing, $W(d)=\sum_{j=1}^d h_j$,
+$W(\infty)<\infty$, and every genuine history has at most
+$\exp F$ ideals for $F=\tfrac12\sum_v W(d_v)$.
+Here $F$ uses the proposed increments in place of the earlier fixed ones.
+At order $n=8192$ consider the XOR history. Suppose a nontrivial
+decision tree can certify the bound there by testing membership
+of events from the two \emph{original} outer layers, the initial
+and terminal swaps. Each leaf deletes the ideal generated by
+the accepted events and the filter generated by the rejected
+ones. The required condition is
+\[
+       \sum_{\text{feasible leaves }A}
+          \exp(F(P_A)-F(P))\le1,
+\]
+where $P_A$ denotes the residual order. Then
+\[
+ W(\infty)>\log\gamma_X+.000045,\qquad
+ e^{W(\infty)}>2.28024.
+\]
+At $W(\infty)=\log\gamma_X$ the decision-tree condition fails
+for all sufficiently large dyadic orders. There is no restriction
+on tree size or on adaptive choice of tests.
+\end{proposition}
+\begin{proof}
+Set $L=\log\gamma_X$, $\epsilon=W(\infty)-L\ge0$,
+$\rho=1+\sqrt3$ and $w_j=W(2^j-1)$. By the XOR lower bound
+and the recurrence for $r_m$,
+\[
+ w_j\ge\frac{\log I_{2^j}}{2^j}\ge L-2^{-j}\log\rho .
+\]
+Indeed $r_2=2$ and the increasing map $x\mapsto3-2/x^2$
+fixes $\rho$, so every ratio is at most $\rho$.
+
+Take $n=2^k$, $k\ge2$. Reject one specified initial swap.
+Its filter contains every event in the terminal layer.
+The residual degrees are zero for its own two initial pairs,
+and $2^j-1$ for a further $2^j$ people of each sex,
+for each $1\le j<k$. To see this, the swaps at movement
+$t$ pair wires differing by the XOR mask $2^{1+\nu_2(t)}-1$,
+where $\nu_2(t)$ is the exponent of two in $t$.
+Starting from the specified pair, the set of wires reached
+by its filter doubles at $t=2,4,8,\ldots,n/2$.
+At time $2^j$ the mask pairs the entire reached block
+with its sibling block of size $2^j$. Intermediate masks
+act within these blocks. The women on the sibling block
+until this time have labels in the same block, giving the
+same residual degrees on both sides. Hence rejection costs
+\[
+ Q=nw_k-\sum_{j=1}^{k-1}2^j w_j
+ \le n\epsilon+2L+(k-1)\log\rho .
+\]
+Accepting \emph{all} other initial swaps afterwards costs at most
+\[
+ \sum_{j=1}^{k-1}2^j h_{2^j-1}
+ \le 2\sum_{j=1}^{k-1}(w_j-w_{j-1})\le2W(\infty)
+\]
+by monotonicity. The same bounds apply to accepting one
+terminal swap and rejecting all other terminal swaps,
+by reversing the palindromic sequence of masks.
+
+Now follow the tree answering yes to initial swaps and no
+to terminal swaps. This is feasible, for instance by taking
+just the initial layer. Let $m\ge1$ be the number of distinct
+tests on this path. Its leaf costs at most $2m h_{n-2}$
+since each person loses at most two movements.
+For each of the $m$ tested swaps, flip just its answer in
+the complete assignment of outer-layer answers. Each such
+assignment is feasible by taking the initial layer with
+one swap removed or with one terminal swap added and
+its predecessors included. The $m$ resulting leaves are
+distinct by the first departure from the original path.
+By the preceding estimates each costs at most
+$Q+2W(\infty)$ even if the tree tests every remaining
+outer swap. Therefore
+\[
+ 1\ge e^{-2m h_{n-2}}+m e^{-Q-2W(\infty)},\qquad
+ e^{-Q-2W(\infty)}\le2h_{n-2}
+ \le \frac{2(\epsilon+2\log\rho/n)}{n/2-1}.
+\]
+The last inequality sums the increments from $n/2$ through
+$n-2$. In particular
+\[
+ \frac{n^2}{\gamma_X^4\rho^{k-1}e^{(n+2)\epsilon}}
+ \le\frac{4n}{n-2}(n\epsilon+2\log\rho).
+\]
+At $\epsilon=0$ its left side diverges because $\rho<4$.
+For $k=13$ and $\epsilon\le.000045$, the left side exceeds
+$9.84$ while the right side is below $9.53$.
+Here $\gamma_X<2.281$, $\rho<2.733$, $\log\rho<1.006$
+and $e^{8194\cdot.000045}<1.45$, verified for example by
+Taylor bounds. Finally $\gamma_X>2.280142072$ and
+$e^\epsilon\ge1+\epsilon$ give the stated base.
+\end{proof}
+
+The obstruction concerns the sum of the potential bounds
+at the leaves. It allows a sharper count at a leaf, a
+different potential, or a branch involving movements
+that become extremal only after deletions to evade this argument.
+
+\begin{corollary}\label{cor:linearbarrier}
+In the same setting, at $W(\infty)=L=\log\gamma_X$, even
+an arbitrary nontrivial adaptive decision tree testing events in the
+first and last $t=o(n)$ original layers fails at all
+sufficiently large dyadic orders $n$.
+\end{corollary}
+\begin{proof}
+Write $\alpha=\log_2\rho<2$ and $A=\log\rho$.
+The dyadic deficit bound in Proposition~\ref{prop:outerbarrier}
+gives $L-W(s-1)\le A/s$ for dyadic $s$.
+Monotonicity therefore gives
+\[
+ h_{s-u}\le8A/s^2\qquad (0\le u\le s/4),
+\]
+by summing the increments from $s/2$ to $s-u$.
+
+Follow the path accepting all early tests and rejecting
+all late tests. For an early test in layer $j$, attach the
+dyadic block of wires containing it whose size is the first
+power of two strictly larger than $j$. Its principal ideal
+lies in this block in the first $j$ layers.
+Keep the inclusion-maximal distinct attached blocks, a
+disjoint family. Repeat separately in reverse for late tests.
+Write $\mathcal D$ for the combined multiset of retained blocks
+and $s_D$ for the size of $D$. Inside each orientation every
+tested event belongs to the first $s_D-1$ layers of its
+retained block. The chosen leaf therefore costs at most
+\[
+ \sum_{D\in\mathcal D}s_D^2 h_{n-2t}
+ \le 8A\sum_{D\in\mathcal D}(s_D/n)^2
+\]
+for large $n$. Indeed each person loses at most $2t$
+movements and a block accounts for at most $s_D^2$
+on either side.
+
+For any dyadic block $H$ of size $b$, its first $b-1$
+layers form an order-$b$ XOR history. Consider the whole
+block of size $n$ and its recursive halves, stopping
+at each retained early block. Under a uniform ideal
+of the size-$b$ history let $p_H$ denote the probability
+of missing at least one of the early tests on the chosen
+path in $H$. Put
+\[
+ X_H=\sum_{D\subseteq H}(s_D/b)^\alpha ,
+\]
+summing over the retained early blocks only. We claim
+$p_H\ge g(X_H)$, where $g(x)=.1x+.05x^2$.
+Use the same quantities on dyadic subblocks, stopping
+at retained blocks. There $X=1$ and some test lies at
+or after the central layer. Its probability of omission
+is at least $1/2$ since it has an ancestor, possibly
+itself, at the central layer, and reflection of the word
+fixes each central event and reverses the order.
+On an empty block both quantities vanish. Otherwise the
+two children have masses $x,y\in[0,1]$ and the parent
+has mass $(x+y)/\rho$. Restricting to ideals taking no
+central events leaves two independent uniform initial
+halves with probability $1/r_{|H|}\ge1/\rho$ at that node.
+Thus induction follows from
+\[
+ g(x)+g(y)-g(x)g(y)\ge \rho\,g((x+y)/\rho).
+\]
+Indeed $.05(x^2+y^2-(x+y)^2/\rho)\ge
+.05(2-4/\rho)xy\ge .15^2xy$.
+
+At the root this gives a lower bound for the probability
+that a uniform ideal misses some early test on the path.
+The same argument applied to the complementary filter in
+reverse bounds the probability of including some late test
+there. Either event forces a different leaf. Taking the
+larger of the two bounds, at least a fraction
+$.05\sum_{D\in\mathcal D}(s_D/n)^\alpha$
+of all $I_n$ ideals therefore end at other leaves.
+At each leaf the number of ideals ending there is at most
+$\exp F(P_A)$ by the assumed universal bound on the
+residual order. Since $I_n\ge e^{nL-A}$ and $F(P)\le nL$,
+the decision-tree condition now requires
+\[
+ .05e^{-A}\sum_{D\in\mathcal D}(s_D/n)^\alpha
+ \le 8A\sum_{D\in\mathcal D}(s_D/n)^2.
+\]
+But $\mathcal D$ is nonempty and every $s_D\le2t=o(n)$.
+This contradicts $\alpha<2$.
+\end{proof}
+
+More explicitly, at the conjectured base and $t\le n/8$, the
+last inequality requires
+\[
+ \frac{t}{n}\ \ge\
+ \frac12\left(\frac{.05}{8\rho\log\rho}\right)^{1/(2-\alpha)} .
+\]
+The restriction is on the layers in the original history. A rule
+that tests newly exposed events after deletions need not obey it.
+
+\section{Limits of the results}\label{sec:limits}
+The bound of Theorem~\ref{thm:bidirectional} is weaker than the bounds $2.614^n$ of Abdul-Hadi (2026b), $2.586559^n$ of Atashbar (2026, Theorem~2) and $2.575^n$ of Abdul-Hadi (2026d); it is kept only as an illustration of the method, and this supplement makes no claim to the best known unrestricted bound. The inequality (P) concerns the configuration of Abdul-Hadi (2026d, Lemma~2.1). The limit of retuning the weights applies to certificates that retain (B1). The obstruction of Section~\ref{sec:outer} concerns potentials of the stated form with nonincreasing increments and decision trees that test events of the original outer layers. It does not cover a sharper count at a leaf, a different potential, or tests of movements that become extremal only after deletions. The Irving--Leather conjecture for all powers of two is not addressed. The finite numerical certificate is checked in exact rational arithmetic by programs; it has not been formalized in a proof assistant.
+
+\appendix
+\section{Algebraic proofs of the continuous estimates}\label{sec:algebra}
+
+All terminating decimals below are exact. Put
+$\lambda(w)=-\log(1-e^{-w})$,
+$J(x,r)=\lambda(2x)+\lambda(2r)-2\lambda(x+r)$ and
+$f(x)=.154-.52x$. Suppose
+\[
+ .34657\le a\le .34658,\qquad 0<x,y\le .149,\qquad 0<r,t\le a.
+\]
+Write $p=x+r$, $q=y+t$, $X=e^{-p}$, $Y=e^{-q}$,
+$S=e^{-a-r}$, $T=e^{-a-t}$ and
+$D_1=(x-r)/p$, $D_2=(y-t)/q$. We prove that
+\[
+ U+SV\ge1-XY,\quad V+TU\ge1-XY,\quad U\ge1-X,\quad V\ge1-Y
+\]
+imply
+\[
+ \log\frac{UV}{(1-X)(1-Y)}+
+ \tfrac14\bigl[J(x,r)+J(y,t)\bigr]\ge f(x)+f(y). \tag{P}
+\]
+The logarithm here is $z_B+z_C$ in the two-swap argument.
+
+\paragraph{Midpoint estimate.}
+For $0<w\le.7$,
+$\lambda''(w)=1/(4\sinh^2(w/2))$ lies between $.95/w^2$ and
+$1/w^2$. Indeed, for $z=w/2$ successive terms of $\sinh(z)/z$
+have ratio at most $z^2/6$, and $(1-.35^2/6)^2>.95$.
+Comparison with the curvature of $-\log w$ gives
+\[
+ .95\left(\frac{i-j}{i+j}\right)^2
+ \le \lambda(i)+\lambda(j)-2\lambda((i+j)/2)
+ \le \frac{(i-j)^2}{4ij}\qquad (0<i,j\le.7).
+\]
+The two elementary bounds follow by writing the gap for $-\log$
+as $-\log(1-((i-j)/(i+j))^2)=\log(1+(i-j)^2/(4ij))$.
+In particular the quarter of the two gaps in (P) is at least
+$.2375(D_1^2+D_2^2)$.
+
+\paragraph{Boundary vertices.}
+The minimum of $\log U+\log V$ occurs at a vertex. For example,
+restrict to $U\le 1/T$, $V\le1/S$ by truncation, which preserves feasibility.
+The objective is increasing and concave. Any minimizer on an
+upper boundary can decrease that coordinate slightly because
+$1-XY<1$ and $1-X,1-Y<1$. Thus it suffices to check a lower
+boundary or the intersection of both oblique lines.
+
+If $U=1-X$, the two oblique constraints separately give
+\[
+ \log\frac{V}{1-Y}\ge
+ \max\left\{a-x,\
+ \log\left(1+\frac{1-e^{-p}}{e^q-1}(1-e^{y-a})\right)\right\}.
+\]
+Suppose $a-x+.2375(D_1^2+D_2^2)<.308-.52(x+y)$.
+Then $.48x-.52y>.03857$, so $x>.08$. For $s=y/x$ it follows that
+\[
+ D_1^2+D_2^2
+ <\frac{.149(.48-.52s)-.03857}{.2375}<.14-.32s .
+\]
+Hence $s<7/16$, $y<.066$, $|D_2|<.375$ and
+$q=2y/(1+D_2)<.22$. By Cauchy--Schwarz,
+\[
+ (2sD_1-D_2)^2\le(1+4s^2)(D_1^2+D_2^2)
+ <2(.14-.32s)<(1-2s)^2.
+\]
+The final difference is $4(s-.42)^2+.0144$. Since $1-2s>0$,
+we have $1+D_2>2s(1+D_1)$, or $p>2q$. Consequently
+\[
+ \frac{1-e^{-p}}{e^q-1}>e^{-q}+e^{-2q}\ge2-3q>1.34,\qquad
+ 1-e^{y-a}>1-e^{-.28}\ge .28-.28^2/2>.24 .
+\]
+The second logarithm exceeds $\log(1.32)\ge.64/2.32>
+.308-.52\cdot.08$, as required. The estimate
+$\log(1+z)\ge2z/(2+z)$ for $z\ge0$ follows by differentiation.
+The boundary $V=1-Y$ follows by symmetry.
+
+\paragraph{Intersection of the oblique lines.}
+Write $u=(x+y)/2$, $v=(r+t)/2$, $D=u+v$ and $E=a+v$.
+At the intersection $UV=(1-S)(1-T)(1-XY)^2/(1-ST)^2$.
+Taking logarithms and using the midpoint estimates at $p,q$
+and $a+r,a+t$ gives
+\[
+ \log\frac{UV}{(1-X)(1-Y)}
+ \ge 2\log\frac{1+e^{-D}}{1+e^{-E}}
+   +.95\left(\frac{p-q}{p+q}\right)^2
+   -\frac{(r-t)^2}{4(a+r)(a+t)}.
+\]
+For $A=a+r$ and $B=a+t$, $p/A,q/B\le.72$ and
+$A/B+B/A\le 5/2$. Therefore
+\[
+ \frac{(p+q)^2}{.95}+\frac{p^2+q^2}{.1425}
+ \le .72^2\left(\frac{4.5}{.95}+\frac{2.5}{.1425}\right)AB
+ <16AB .
+\]
+Apply weighted Cauchy--Schwarz to $2(r-t)=p-q-pD_1+qD_2$.
+This covers the negative term by the preceding positive square
+and $.1425(D_1^2+D_2^2)$. The remainder
+$.095(D_1^2+D_2^2)$ is at least $.095((u-v)/(u+v))^2$,
+since $(u-v)/(u+v)=(pD_1+qD_2)/(p+q)$. Thus with $a_0=.34657$,
+it suffices to show
+\[
+ \log\frac{1+e^{-u-v}}{1+e^{-a_0-v}}
+ +.0475\left(\frac{u-v}{u+v}\right)^2+.52u-.154>0
+ \qquad(0<u\le.149,\ 0<v\le.347).
+\]
+
+\paragraph{Two quartics suffice.}
+The logarithm equals the integral of $1/(1+e^w)$ from $u+v$
+to $a_0+v$. The integrand is at least $1/2-w/4$ on $w\ge0$,
+since its derivative is at least $-1/4$. Put $s=u/v$ and
+\[
+ L=a_0/2-a_0^2/8-.154,\qquad
+ M=.02s-a_0/4,\qquad N=(s^2+2s)/8 .
+\]
+After integration the quantity to be proved positive is bounded below by
+\[
+ H(s,v)=L+Mv+Nv^2+.0475\left(\frac{1-s}{1+s}\right)^2 .
+\]
+For $0\le s\le.38$, the derivative $M+2Nv$ is at most its
+value $-.0005858$ at $s=.38$ and $v=.347$. Take $v=.347$.
+Writing $h=s-.36$ gives
+\[
+ \begin{aligned}
+ (1+s)^2H(s,.347)
+ &=.0000204821548-.000824534514h+.1950616466875h^2\\
+ &\quad +.08881812h^3+.015051125h^4\\
+ &>.00002-.000825|h|+.16h^2>0.
+ \end{aligned}
+\]
+Here $h\ge-.36$. For $s\ge.38$, $N>0$. The negative of the
+discriminant in $v$, multiplied by $(1+s)^2$, equals, for $k=s-.38$,
+\[
+ \begin{aligned}
+ &4N\bigl[L(1+s)^2+.0475(1-s)^2\bigr]-M^2(1+s)^2\\
+ &\quad=.000036756571291471+.0038958925469318k
+          -.026689802753335k^2\\
+ &\qquad +.0499460861095k^3+.02548557719375k^4\\
+ &\quad>k(.00389-.0267k+.0499k^2)\ge0.
+ \end{aligned}
+\]
+Both quadratic lower bounds have negative discriminant and
+positive leading coefficient. This proves (P) for all positive
+parameters in the stated ranges, however close to zero.
+
+\paragraph{Exceptional swap.}
+For $0\le s\le.68$ we also have
+\[
+ \log\frac{2.68}{2+s}\le\frac{.68-s}{2+s}
+ \le .7125\left(\frac{1-s}{1+s}\right)^2 .
+\]
+The first step uses $\log(1+z)\le z$. For the second, put
+$h=s-.5\ge-.5$ and expand
+\[
+ \begin{aligned}
+ .7125(1-s)^2(2+s)-(.68-s)(1+s)^2
+ &=.0403125+.106875h+3.88875h^2+1.7125h^3\\
+ &>.04-.107|h|+3h^2>0 .
+ \end{aligned}
+\]
+Since $.7125=.75\cdot.95$, the midpoint lower estimate proves
+the claimed $.75J$ allowance for the exceptional swap.
+
+\section{Exact data and verification}\label{sec:coeff}
+The entries below are $10^{12}h_i$ in index order. Row $i$ lists
+$i$ through $i+3$. The tail numerator is $10^{12}C=2053218185735$.
+\begin{center}
+\small
+\begin{tabular}{r|rrrr}
+\toprule
+$i$ & $i$ & $i+1$ & $i+2$ & $i+3$\\\midrule
+1 & 346573763567 & 147976477225 & 93848585808 & 61834754689\\
+5 & 46918273217 & 34444496561 & 27199135830 & 21917554906\\
+9 & 18075513672 & 15132377349 & 12898086432 & 11098162871\\
+13 & 9730119919 & 8652963697 & 7704002280 & 6895709103\\
+17 & 6233181285 & 5640659320 & 5117537793 & 4686705829\\
+21 & 4295364718 & 3944962517 & 3649013981 & 3377650161\\
+25 & 3131021836 & 2917223950 & 2722360405 & 2543281583\\
+29 & 2378683757 & 2234063239 & 2100612253 & 1976966456\\
+33 & 1866849344 & 1764823095 & 1669658849 & 1580887834\\
+37 & 1498017177 & 1420599151 & 1348990715 & 1283970159\\
+41 & 1222716344 & 1165167172 & 1111048946 & 1060126510\\
+45 & 1012180608 & 967008542 & 925737997 & 887753252\\
+49 & 852116395 & 818273544 & 786151864 & 756626222\\
+53 & 728465427 & 701648907 & 676098426 & 651744812\\
+57 & 628522617 & 606370328 & 585230059 & 565620002\\
+61 & 547280930 & 529772737 & 513197102 & 497509616\\
+65 & 482423861 & 467929371 & 453998111 & 440604633\\
+69 & 427724649 & 420683441 & 420683441 & 420683441\\
+73 & 420683441 & 420683441 & 420683441 & 420683441\\
+77 & 420683441 & 420683441 & 420683441 & 420683441\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed integers above are sufficient to reproduce the
+weight checks. A second check on five labels is also included.
+It assigns amounts $.198,0,.147,.093$ at full support to rank one,
+initial rank two, noninitial rank two and rank three, respectively.
+It divides their sum over both sexes by the number of tight
+occurrences when positive. The minima are $153/1250$ without a
+first appearance at support five and $81/500$ with one.
+The canonical Python traversal of 187,833 prefixes
+(\texttt{support\_five.py}) and the separate C++ traversal of
+7,011,835 labeled prefixes (\texttt{support\_five\_labeled.cpp}) agree.
+Section~\ref{sec:charging} supplies a counting proof that makes
+these traversals optional.
+
+\section{Programs}\label{app:programs}
+The programs and their saved outputs are in the folders \code{code} and \code{results} of the repository named in the last section, together with those of the main paper; \code{code/README.md} gives the command, the run time and the supported statement of each. All are Python programs that use the standard library only and must be run with assertions enabled, except \code{support\_five\_labeled.cpp} (C++17; with Microsoft C++ built by \code{code\textbackslash build.bat support\_five\_labeled}) and the optional search \code{find\_weights.py} (NumPy and SciPy).
+
+\begin{table}[ht]
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\caption{Programs of the supplement and the statements they support.}\label{tab:programs}
+\begin{tabular}{@{}p{.30\linewidth}p{.66\linewidth}@{}}
+\toprule
+Program & What it computes\\
+\midrule
+\code{weights.py} & the finite numerical certificate of Theorem~\ref{thm:bidirectional} (Section~\ref{sec:bidirectional}): (B1), the increment inequalities, (B4) and (B5) ($130{,}385$ tests), the weight sum and $e^{W(\infty)}<2.696$\\
+\code{weights\_second.py} & the same estimates by a second method that bounds $\lambda$ directly; $e^{W(\infty)}$ in $(2.69566481001101,2.69566481001102)$\\
+\code{check\_pairs.py} & rational checks for (P) (Appendix~\ref{sec:algebra}), the exceptional logarithm and the weight tail\\
+\code{pair\_boxes.py} & a second proof of the two scalar tests of (P) on $653$ and $14{,}018$ closed boxes\\
+\code{benchmarks.py} & the enclosures of $\gamma_X$ and of $e^{W(\infty)}$ in Section~\ref{sec:outer}\\
+\code{support\_five.py}, \code{support\_five\_labeled.cpp} & the five-label check of Appendix~\ref{sec:coeff} ($187{,}833$ and $7{,}011{,}835$ prefixes), made optional by Lemma~\ref{lem:charging}\\
+\code{small\_support.py} & local checks of the two-swap argument on all histories with at most four labels, and a seven-label example showing that (B4) is used in the average\\
+\code{charge\_trials.py} & tests of the charge allocation on canonical prefixes and $11{,}200$ seeded random histories (tests only)\\
+\code{find\_weights.py} & optional floating-point search for the weights; not a proof step\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{How this work was carried out}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved by hand, with finite numerical checks by computer:} Theorem~\ref{thm:bidirectional}; the inequalities (B1), (B4), (B5), the tail comparison and the weight sum are checked in exact rational arithmetic by \code{weights.py}, and by the second program \code{weights\_second.py}; (P) is proved by hand in Appendix~\ref{sec:algebra} and checked again by \code{check\_pairs.py} and \code{pair\_boxes.py}. \emph{Proved by hand:} Lemma~\ref{lem:charging}, which makes the five-label traversals optional, the limit of retuning the weights, Proposition~\ref{prop:outerbarrier} and Corollary~\ref{cor:linearbarrier} (their numerical constants are enclosed by \code{benchmarks.py}), and the results recalled in Section~\ref{sec:history}. \emph{Tests only:} \code{small\_support.py} and \code{charge\_trials.py}. \emph{Taken from the literature:} the degree potential, support identity, classification of first groups and tail method (Ghorbani and Mnich, 2026), the use of both time directions (Abdul-Hadi, 2026b), the configuration of two initial swaps with linked outputs (Abdul-Hadi, 2026d, Lemma~2.1), and the recurrence for the Irving--Leather counts (Irving and Leather, 1986; Thurber, 2002), which is rederived in Section~\ref{sec:outer}.
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the bound is weaker than the known bounds, among them $2.575^n$ (Abdul-Hadi, 2026d), and is kept only as an illustration of the method; the obstruction concerns one class of potentials and decision trees on the original outer layers; the certificate has not been formalized in a proof assistant.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/stable-partners-growth-stable-matching-counts}; Appendix~\ref{app:programs} lists them, and the file \code{code/README.md} gives the command, the run time and the supported statement of each.\par}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{doubling} Abdul-Hadi, N. (2026a).
+Antichains in rotation histories and the extremal stable marriages of order eight.
+Manuscript dated 14 December 2026.
+\href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/weighted/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit a74b354, problems/irving-leather-power-of-two/weighted/paper.tex}.
+
+\bibitem{delay} Abdul-Hadi, N. (2026b).
+Meeting times and an upper bound for the number of stable matchings.
+Manuscript dated 15 December 2026, first made public at commit 8b5bce7 on 15 December 2026; the bound $M_n<2.614^n$ is Theorem~1.1.
+\href{https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/irving-leather-power-of-two/delay/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit a74b354, problems/irving-leather-power-of-two/delay/paper.tex}.
+
+\bibitem{four} Abdul-Hadi, N. (2026c).
+Stable matchings with at most four stable partners per person.
+Manuscript dated 16 December 2026.
+\href{https://github.com/nazeeh111/open-mathematics/blob/eaaa7d5952a5afdfd9853ffaa905bb8b8a5e6abf/problems/irving-leather-power-of-two/degree/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit eaaa7d5, problems/irving-leather-power-of-two/degree/paper.tex}.
+
+\bibitem{branchswaps} Abdul-Hadi, N. (2026d).
+Branching on initial swaps and the number of stable matchings.
+Manuscript dated 17 December 2026, first made public at commit 89ec91c on 17 December 2026; the bound $M_n<2.575^n$ is Theorem~1.1.
+\href{https://github.com/nazeeh111/open-mathematics/blob/89ec91c086c3c29c14ded9ff64ec03ad3c51df9d/problems/irving-leather-power-of-two/branching/paper.tex}{GitHub repository nazeeh111/open-mathematics, commit 89ec91c, problems/irving-leather-power-of-two/branching/paper.tex}.
+
+\bibitem{costpaper} Atashbar, T. (2026).
+The cost of a missing stable pair: 248 stable matchings at order eight, and fewer than $2.586559^n$ in general.
+Version 1.3, 17 December 2026, not yet peer reviewed; see Sections 3, 12 and 13.
+Zenodo, \href{https://doi.org/10.5281/zenodo.25308639}{doi:10.5281/zenodo.25308639} (all versions).
+\url{https://github.com/tatashbar/cost-of-a-missing-stable-pair}.
+
+\bibitem{gs} Gale, D., and Shapley, L. S. (1962).
+College admissions and the stability of marriage.
+\emph{The American Mathematical Monthly}, 69(1), 9--15.
+\href{https://doi.org/10.1080/00029890.1962.11989827}{doi:10.1080/00029890.1962.11989827}.
+
+\bibitem{gm} Ghorbani, E., and Mnich, M. (2026).
+A $2.81^n$ upper bound on the number of stable matchings.
+\href{https://arxiv.org/abs/2611.06494}{arXiv:2611.06494}.
+
+\bibitem{il} Irving, R. W., and Leather, P. (1986).
+The complexity of counting stable marriages.
+\emph{SIAM Journal on Computing}, 15(3), 655--667.
+\href{https://doi.org/10.1137/0215048}{doi:10.1137/0215048}.
+
+\bibitem{karlin} Karlin, A. R., Oveis Gharan, S., and Weber, R. (2018).
+A simply exponential upper bound on the maximum number of stable matchings.
+In \emph{Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2018)}, 920--925.
+\href{https://doi.org/10.1145/3188745.3188848}{doi:10.1145/3188745.3188848}.
+
+\bibitem{thurber} Thurber, E. G. (2002).
+Concerning the maximum number of stable matchings in the stable marriage problem.
+\emph{Discrete Mathematics}, 248(1--3), 195--219.
+\href{https://doi.org/10.1016/S0012-365X(01)00194-7}{doi:10.1016/S0012-365X(01)00194-7}.
+
+\end{thebibliography}
+\end{document}

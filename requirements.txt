@@ -1,0 +1,4 @@
+# Python 3.11, standard library only, except the optional search code/find_weights.py, which needs:
+numpy
+scipy
+# The C++ programs need a C++17 compiler (g++, or Microsoft C++ with code/compat.h).

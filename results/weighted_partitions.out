@@ -1,0 +1,9 @@
+(2, 2) base weighted chronologies 18 partitions by loops [(0, 11), (1, 21)] max squared norms [(0, 7), (1, 16)] equality counts [(0, 2)]
+(1, 3) base weighted chronologies 2 partitions by loops [(0, 2), (1, 4)] max squared norms [(0, 6), (1, 16)] equality counts []
+(2, 3) base weighted chronologies 14 partitions by loops [(0, 10), (1, 32), (2, 8)] max squared norms [(0, 8), (1, 20), (2, 36)] equality counts []
+(3, 3) base weighted chronologies 77 partitions by loops [(0, 43), (1, 204), (2, 142)] max squared norms [(0, 10), (1, 25), (2, 64)] equality counts [(0, 5)]
+(1, 3, 3) base weighted chronologies 32 partitions by loops [(0, 18), (1, 60), (2, 36)] max squared norms [(0, 16), (1, 25), (2, 64)] equality counts []
+(2, 3, 3) base weighted chronologies 476 partitions by loops [(0, 252), (1, 1164), (2, 1120), (3, 128)] max squared norms [(0, 25), (1, 57), (2, 144), (3, 144)] equality counts []
+(3, 3, 3) base weighted chronologies 5704 partitions by loops [(0, 2710), (1, 17876), (2, 28124), (3, 8912)] max squared norms [(0, 29), (1, 72), (2, 160), (3, 256)] equality counts []
+(3, 3, 3, 3) base weighted chronologies 59632 partitions by loops [(0, 59088), (1, 519900), (2, 1295904), (3, 983124), (4, 156708)] max squared norms [(0, 78), (1, 196), (2, 432), (3, 1024), (4, 1024)] equality counts []
+total 3075601

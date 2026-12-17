@@ -1,0 +1,6 @@
+2 labels, histories in both directions 2
+3 labels, histories in both directions 14
+4 labels, histories in both directions 1859
+support tests {'exceptional': 1164, 'singleton reserve': 528, 'two-label reserve': 744, 'paired 1': 48, 'paired 2': 600}
+B4 witness with cycles ['123', '14', '25', '36', '47', '234', '567', '234', '567']
+twice the true p and the two individual arguments, units of 10^-12 1259050805710 (841124004359, 170587782595)

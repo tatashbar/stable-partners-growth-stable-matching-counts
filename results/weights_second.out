@@ -1,0 +1,11 @@
+W(infinity) = 3173263541407/3200000000000
+2.69566481001101 < exp(W(infinity)) < 2.69566481001102
+sigma_1 >= 0.000000693147989267
+B1 for degrees 2..512, least certified slack >= 0.000221261913161127 at 2
+sigma_81 >= 0.040004183565065109 and sigma_512 >= 0.160006092675444899
+Exceptional logarithm on [0, .68] verified by a positive quadratic.
+Rank funding without transfers, 2850 tests with 75 equalities at r=l+1.
+Rank funding with positive transfers, 2851 tests through the start of the linear tail.
+B4 37290 tests, least certified slack >= 0.151242964568140105 at (l,d) = (69, 512)
+B5 130385 tests, least certified slack >= 0.000002791088864176 at (l,d) = (2, 5)
+PASS

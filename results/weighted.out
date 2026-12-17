@@ -1,0 +1,8 @@
+22 | chronology counts 18 26 | maximum squared norms 7 16
+13 | chronology counts 2 4 | maximum squared norms 6 16
+23 | chronology counts 14 46 12 | maximum squared norms 8 20 36
+33 | chronology counts 77 386 276 | maximum squared norms 10 25 64
+133 | chronology counts 32 122 84 | maximum squared norms 16 25 64
+233 | chronology counts 476 2679 3330 510 | maximum squared norms 25 57 144 144
+333 | chronology counts 5704 45381 90892 38724 | maximum squared norms 29 72 160 256
+3333 | chronology counts 59632 736060 2724970 3295314 922200 | maximum squared norms 78 196 432 1024 1024

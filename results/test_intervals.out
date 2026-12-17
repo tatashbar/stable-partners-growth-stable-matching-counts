@@ -1,0 +1,5 @@
+Order 1 [('histories', 1), ('nonempty leaves', 3), ('partitions', 3)]
+Order 2 [('histories', 2), ('nonempty intervals', 2), ('nonempty leaves', 7), ('partitions', 6), ('splits', 1), ('women splits', 0)]
+Order 3 [('histories', 14), ('nonempty intervals', 58), ('nonempty leaves', 71), ('partitions', 42), ('splits', 29), ('women splits', 0)]
+Order 4 [('histories', 1859), ('nonempty intervals', 24456), ('nonempty leaves', 17805), ('partitions', 5577), ('splits', 12228), ('women splits', 204)]
+Noncanonical order 4 [('empty branches', 1), ('histories', 1), ('nonempty intervals', 5), ('nonempty leaves', 5), ('partitions', 3), ('splits', 3), ('women splits', 0)]

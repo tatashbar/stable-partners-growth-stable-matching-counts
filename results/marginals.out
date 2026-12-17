@@ -1,0 +1,7 @@
+Example (1,3,2) [3, 9, 6]
+Entries 1 integer lists 4 ideals 4
+Entries 2 integer lists 16 ideals 62
+Entries 3 integer lists 64 ideals 729
+Entries 4 integer lists 256 ideals 7352
+Entries 5 integer lists 1024 ideals 68830
+Both orientations verified for counts 1 through 512
